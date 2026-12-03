@@ -108,6 +108,56 @@ h2{font-size:clamp(2rem,8.5vw,2.8rem);line-height:1.1}.lead{font-size:.98rem;lin
  #skipIntro{top:calc(14px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));min-height:44px;padding:11px 15px}
 }
 
+
+/* Responsive navigation and cross-device layout hardening */
+.mobile-menu-toggle{display:none;width:44px;height:44px;flex:0 0 44px;border:1px solid var(--line);border-radius:12px;background:#fff;align-items:center;justify-content:center;flex-direction:column;gap:5px;cursor:pointer}
+.mobile-menu-toggle span{display:block;width:19px;height:2px;border-radius:2px;background:var(--ink);transition:transform .2s ease,opacity .2s ease}
+.mobile-menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)}
+.mobile-menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.mobile-menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+.nav-cta-mobile{display:none}
+@media(max-width:760px){
+ .topbar{height:auto;min-height:68px}
+ .nav{min-height:68px;position:relative;gap:10px}
+ .mobile-menu-toggle{display:flex;margin-left:auto}
+ .navlinks{display:none;position:absolute;left:0;right:0;top:calc(100% + 1px);z-index:30;padding:12px;background:rgba(247,247,244,.98);border:1px solid var(--line);border-radius:0 0 16px 16px;box-shadow:var(--shadow);flex-direction:column;gap:0}
+ .navlinks.is-open{display:flex}
+ .navlinks a{padding:13px 12px;border-radius:9px}
+ .navlinks a:hover,.navlinks a:focus-visible{background:var(--pale)}
+ .nav-cta{padding:11px 13px;font-size:.78rem;white-space:nowrap}
+}
+@media(max-width:430px){
+ .wrap{width:calc(100% - 28px)}
+ .brand{font-size:.94rem;gap:8px}
+ .brand-mark{width:34px;height:34px}
+ .brand small{font-size:.56rem}
+ .nav-cta-wide{display:none}
+ .nav-cta-mobile{display:inline}
+ .mobile-menu-toggle{width:40px;height:40px;flex-basis:40px}
+ .hero h1{font-size:clamp(2.45rem,12vw,3.5rem);line-height:1.06}
+ .hero-actions .btn{width:100%}
+ .projects-grid{grid-template-columns:1fr}
+ .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats{gap:7px}
+ .stats span{border:0;padding-right:0}
+ .estimate-result{align-items:flex-start;flex-direction:column}
+ .footer-row{flex-direction:column;gap:8px}
+}
+@media(min-width:761px) and (max-width:1024px){
+ .navlinks{gap:15px;font-size:.82rem}
+ .nav{gap:14px}
+ .nav-cta{padding:12px 15px}
+ .hero-grid{gap:34px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+
+
+/* Project gallery cards use verified live-site screenshots */
+.cake-project>img{aspect-ratio:1.85;object-fit:cover;background:#eef1f0}
+.clinic-side{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.clinic-side .project-link{margin-top:18px;width:max-content}
 </style>
 </head>
 <body>
@@ -125,8 +175,9 @@ h2{font-size:clamp(2rem,8.5vw,2.8rem);line-height:1.1}.lead{font-size:.98rem;lin
 <button id="musicToggle" type="button" aria-label="Play music" title="Play music">▶</button>
 <header class="topbar"><div class="wrap nav">
 <a class="brand" href="#top"><span class="brand-mark">V</span><span>Vesora<small>CHROMEPET · CHENNAI</small></span></a>
-<nav class="navlinks" aria-label="Main navigation"><a href="#work">Websites</a><a href="#ai-agents">AI agents</a><a href="#marketing">Ads & marketing</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav>
-<a class="btn btn-dark" href="https://wa.me/916380394239" target="_blank" rel="noreferrer">↗ DM 6380394239</a>
+<nav class="navlinks" id="primary-navigation" aria-label="Main navigation"><a href="#work">Websites</a><a href="#ai-agents">AI agents</a><a href="#marketing">Ads & marketing</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav>
+<button class="mobile-menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu"><span></span><span></span><span></span></button>
+<a class="btn btn-dark nav-cta" href="https://wa.me/916380394239" target="_blank" rel="noreferrer"><span class="nav-cta-wide">↗ DM 6380394239</span><span class="nav-cta-mobile">WhatsApp ↗</span></a>
 </div></header>
 <main>
 <section class="hero hero-video" id="top"><div class="hero-video-bg" aria-hidden="true"><iframe src="https://www.youtube-nocookie.com/embed/uqkT66xvRPo?autoplay=1&mute=1&controls=0&modestbranding=1&playsinline=1" title="Abstract motion background" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1"></iframe></div><div class="hero-video-shade"></div><div class="wrap hero-grid">
@@ -144,15 +195,15 @@ h2{font-size:clamp(2rem,8.5vw,2.8rem);line-height:1.1}.lead{font-size:.98rem;lin
 <section class="section work" id="work"><div class="wrap"><div class="section-head reveal"><p class="eyebrow">Our previous work</p><h2>Real websites, made for growing local businesses</h2><p class="lead">Browse projects for cafes and bakeries, then see how we bring the same care to local clinics.</p></div>
 <div class="subhead reveal"><p class="eyebrow">Cakes, bakeries & cafes</p><h2>Food businesses, ready to be found</h2><p class="lead">Showcase your menu, signature products, and the details customers need before they visit or order.</p></div>
 <div class="cake-project-list">
-<article class="cake-project reveal"><img loading="lazy" src="https://id-preview--00d0c600-6325-487f-bc16-d8ee273047ff.lovable.app/__l5e/assets-v1/46bf918b-7579-46a6-891d-734531801ac3/cloudbucks-home.jpg" alt="Cloudbucks Cafe website"><div class="cake-project-copy"><p class="tag">Featured cafe project</p><h3>Cloudbucks Cafe</h3><p>A bold digital storefront bringing the cafe's food, full menu and visit details together.</p><a class="project-link" href="https://cloudbucks-cafe-hjqg83s9v-vishnukarthick2507-4760.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Cloudbucks Cafe website <span>↗</span></a></div></article>
-<article class="cake-project reveal"><img loading="lazy" src="https://id-preview--00d0c600-6325-487f-bc16-d8ee273047ff.lovable.app/__l5e/assets-v1/50042b1f-67c9-4ad9-b4c3-200d428e0e45/yummy-cake-shop.jpg" alt="Yummy Cake Shop catalogue"><div class="cake-project-copy"><p class="tag">Cakes · Online catalogue</p><h3>Yummy Cake Shop</h3><p>A cheerful cake catalogue with clear prices and quick add-to-cart ordering.</p><a class="project-link" href="https://yummycakesorg.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Yummy Cake Shop website <span>↗</span></a></div></article>
-<article class="cake-project reveal"><img loading="lazy" src="https://id-preview--00d0c600-6325-487f-bc16-d8ee273047ff.lovable.app/__l5e/assets-v1/417444ee-e163-45cc-8b7e-1ea006bead5d/work-bakery-hero.jpg" alt="Bakery ecommerce website"><div class="cake-project-copy"><p class="tag">Bakery · E-commerce</p><h3>Bakery E-commerce</h3><p>An online bakery storefront designed to make browsing products and placing orders simple.</p><a class="project-link" href="https://bakery-ecommerce-topaz.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Bakery E-commerce website <span>↗</span></a></div></article>
-<article class="cake-project reveal"><img loading="lazy" src="https://id-preview--00d0c600-6325-487f-bc16-d8ee273047ff.lovable.app/__l5e/assets-v1/ae43b607-7040-47da-b473-e581a3ec32e1/work-custom-cakes.jpg" alt="Custom cake ordering flow"><div class="cake-project-copy"><p class="tag">Bakery · Ordering flow</p><h3>Custom Cake Ordering</h3><p>A guided enquiry flow for customers planning a celebration cake.</p></div></article>
-<article class="cake-project reveal"><img loading="lazy" src="https://id-preview--00d0c600-6325-487f-bc16-d8ee273047ff.lovable.app/__l5e/assets-v1/172bc1ed-4c53-4bf8-bd9b-d0851318e287/work-contact-page.jpg" alt="Cake Point contact page"><div class="cake-project-copy"><p class="tag">Bakery · Contact & map</p><h3>The Cake Point</h3><p>A clear contact experience with map, opening hours and WhatsApp messaging.</p></div></article>
+<article class="cake-project reveal"><img loading="lazy" src="assets/projects/cloudbucks-live.webp" alt="Cloudbucks Cafe website"><div class="cake-project-copy"><p class="tag">Featured cafe project</p><h3>Cloudbucks Cafe</h3><p>A bold digital storefront bringing the cafe's food, full menu and visit details together.</p><a class="project-link" href="https://cloudbucks-cafe-hjqg83s9v-vishnukarthick2507-4760.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Cloudbucks Cafe website <span>↗</span></a></div></article>
+<article class="cake-project reveal"><img loading="lazy" src="assets/projects/yummy-cake-shop-live.webp" alt="Yummy Cake Shop catalogue"><div class="cake-project-copy"><p class="tag">Cakes · Online catalogue</p><h3>Yummy Cake Shop</h3><p>A cheerful cake catalogue with clear prices and quick add-to-cart ordering.</p><a class="project-link" href="https://yummycakesorg.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Yummy Cake Shop website <span>↗</span></a></div></article>
+<article class="cake-project reveal"><img loading="lazy" src="assets/projects/bluebell-bakehouse-live.webp" alt="Bakery ecommerce website"><div class="cake-project-copy"><p class="tag">Bakery · E-commerce</p><h3>Bluebell Bakehouse</h3><p>A live artisan bakery storefront for browsing cakes, breads and pastries and placing orders online.</p><a class="project-link" href="https://bakery-ecommerce-topaz.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Bluebell Bakehouse website <span>↗</span></a></div></article>
+
+
 </div>
 <div class="subhead reveal"><p class="eyebrow">Doctors & private clinics</p><h2>Care information, clear and easy to reach</h2><p class="lead">Clinic websites can make services, specialist profiles, appointments, and directions easier to find.</p></div>
-<div class="clinic-grid"><article class="clinic-card reveal"><img loading="lazy" src="https://id-preview--00d0c600-6325-487f-bc16-d8ee273047ff.lovable.app/__l5e/assets-v1/a3400ff0-2bfd-45a8-b307-124cfbc98546/preethi-clinic-home.jpg" alt="Preethi Ortho and Diabetes Care clinic website"><div class="clinic-copy"><div class="tag">Private clinic · Chromepet</div><h3>Preethi Ortho & Diabetes Care</h3><p>A welcoming clinic website for orthopaedic and diabetes care, with specialist profiles, appointment booking, and clear directions around Chromepet.</p></div></article>
-<div class="clinic-side reveal"><img loading="lazy" src="https://id-preview--00d0c600-6325-487f-bc16-d8ee273047ff.lovable.app/__l5e/assets-v1/cb8f4b67-1778-4127-88a3-ad2021c7b14a/preethi-clinic-specialists.jpg" alt="Preethi clinic specialists page"><h3>Meet your specialists</h3><p class="lead" style="font-size:.95rem">Doctor profiles and direct appointment options help patients find the right care.</p></div></div>
+<div class="clinic-grid"><article class="clinic-card reveal"><img loading="lazy" src="assets/projects/preethi-clinic-live.webp" alt="Preethi Ortho and Diabetes Care clinic website"><div class="clinic-copy"><div class="tag">Private clinic · Chromepet</div><h3>Preethi Ortho & Diabetes Care</h3><p>A welcoming clinic website for orthopaedic and diabetes care, with specialist profiles, appointment booking, and clear directions around Chromepet.</p></div></article>
+<div class="clinic-side reveal"><h3>Meet your specialists</h3><p class="lead" style="font-size:.95rem">Explore doctor profiles, consultation details and direct appointment options on the live website.</p><a class="project-link" href="https://preethi-ortho-diabetes-care.vercel.app/#doctors" target="_blank" rel="noopener noreferrer">View doctor profiles <span>↗</span></a></div></div>
 </div></section>
 <section class="section" id="ai-agents"><div class="wrap"><div class="section-head reveal"><p class="eyebrow">🤖 AI automation studio</p><h2>Give your business an AI-powered team member.</h2><p class="lead">We design voice agents and workflow automations around your business process — from answering calls to collecting feedback, qualifying leads and updating your CRM.</p></div><div class="cap-grid">
 <article class="cap-card reveal"><div class="cap-emoji">📞</div><h3>AI customer support</h3><p>Voice agents that answer common questions, explain services, capture details and route complex calls to your team.</p></article>
@@ -268,4 +319,31 @@ metaReach.addEventListener("input",updateMeta);metaCpm.addEventListener("input",
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
 </script>
+
+<script>
+(() => {
+  const toggle = document.querySelector(".mobile-menu-toggle");
+  const menu = document.getElementById("primary-navigation");
+  if (!toggle || !menu) return;
+  const closeMenu = () => {
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation menu");
+    menu.classList.remove("is-open");
+  };
+  toggle.addEventListener("click", () => {
+    const isOpen = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!isOpen));
+    toggle.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
+    menu.classList.toggle("is-open", !isOpen);
+  });
+  menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMenu();
+  });
+  document.addEventListener("click", (event) => {
+    if (!menu.contains(event.target) && !toggle.contains(event.target)) closeMenu();
+  });
+})();
+</script>
+
 </body></html>
