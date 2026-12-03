@@ -105,7 +105,7 @@ const intro=document.getElementById("introScreen"),introVideo=document.getElemen
 let introFinished=false,audioStarted=false,audioStopTimer=null;
 function startIntroAudio(){if(audioStarted||!introAudio)return;audioStarted=true;introAudio.volume=0.82;introAudio.play().catch(()=>{audioStarted=false;const retry=()=>{startIntroAudio();document.removeEventListener("pointerdown",retry);document.removeEventListener("keydown",retry)};document.addEventListener("pointerdown",retry,{once:true});document.addEventListener("keydown",retry,{once:true})})}
 function fadeOutIntroAudio(){if(!introAudio||introAudio.paused)return;const initial=introAudio.volume,steps=16,interval=50;let step=0;const fade=setInterval(()=>{step++;introAudio.volume=Math.max(0,initial*(1-step/steps));if(step>=steps){clearInterval(fade);introAudio.pause();introAudio.currentTime=0;introAudio.volume=0.82}},interval)}
-function showCompanyLogo(){if(introFinished||!intro)return;introFinished=true;intro.classList.add("show-brand");setTimeout(()=>{intro.classList.add("is-leaving");document.body.classList.remove("intro-lock");setTimeout(()=>intro.remove(),1000);audioStopTimer=setTimeout(fadeOutIntroAudio,2000)},2400)}
+function showCompanyLogo(){if(introFinished||!intro)return;introFinished=true;intro.classList.add("show-brand");setTimeout(()=>{intro.classList.add("is-leaving");document.body.classList.remove("intro-lock");setTimeout(()=>intro.remove(),1000);audioStopTimer=setTimeout(fadeOutIntroAudio,7000)},2400)}
 document.body.classList.add("intro-lock");
 introVideo.addEventListener("play",startIntroAudio,{once:true});
 introVideo.addEventListener("ended",showCompanyLogo);
