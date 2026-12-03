@@ -29,6 +29,69 @@
 #musicToggle{position:fixed;left:22px;bottom:22px;z-index:90;width:48px;height:48px;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:#172a3a;color:#fff;font:700 22px Manrope,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.18);cursor:pointer}#musicToggle.is-playing{background:#d6a86b;color:#172a3a}@media(max-width:640px){#musicToggle{left:16px;bottom:16px;width:46px;height:46px}}
 @keyframes introFadeIn{to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.intro-video{animation:none;opacity:1}}
+
+/* Responsive alignment and mobile polish */
+html{overflow-x:hidden;-webkit-text-size-adjust:100%}body{overflow-x:hidden}.wrap{min-width:0}img,video,iframe{max-width:100%}
+.hero-grid>*,.feature-project>*,.cake-project>*,.clinic-grid>*,.pricing-grid>*,.contact-card>*,.marketing-grid>*,.estimate-row>*{min-width:0}
+h1,h2,h3,p,small,strong,figcaption{overflow-wrap:anywhere}
+#musicToggle{display:grid;place-items:center;line-height:1;font-family:Arial,sans-serif;font-size:19px;font-weight:800;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+#musicToggle:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.24)}#musicToggle:active{transform:scale(.94)}
+@media(max-width:900px){
+.wrap{width:min(100% - 40px,760px)}.section{padding:76px 0}.hero-grid{gap:30px}.hero-video{min-height:620px}
+.hero-video-bg iframe{width:177.78vh;height:100vh;min-width:100vw;min-height:56.25vw}
+.services-grid,.cap-grid,.pricing-grid,.marketing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.price-card{padding:28px}.contact-card{gap:32px;padding:38px}
+}
+@media(max-width:640px){
+html{scroll-padding-top:76px}.wrap{width:calc(100% - 32px);max-width:520px}
+.topbar{height:68px;min-height:68px}.nav{gap:10px}.brand{gap:9px;font-size:.96rem;white-space:nowrap}
+.brand-mark{width:34px;height:34px;flex:0 0 34px}.brand small{font-size:.57rem;letter-spacing:.08em}
+.nav>.btn{padding:10px 13px;font-size:.75rem;white-space:nowrap;min-height:40px}
+.hero{padding:54px 0 62px}h1{font-size:clamp(2.45rem,11vw,3.6rem);line-height:1.06;margin:14px 0 18px}
+h2{font-size:clamp(2rem,8.5vw,2.8rem);line-height:1.1}.lead{font-size:.98rem;line-height:1.65}
+.hero-grid,.services-grid,.cap-grid,.marketing-grid,.estimate-row,.clinic-grid,.pricing-grid,.feature-project,.contact-card{grid-template-columns:minmax(0,1fr)}
+.hero-grid{gap:25px}.hero-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:24px}
+.hero-actions .btn,.contact-card .btn{width:100%;min-height:48px}
+.hero-visual{width:100%;max-width:100%;padding:10px 0 24px 10px}
+.hero-main{border-width:6px;border-radius:15px}.hero-main img{height:clamp(220px,68vw,300px)}
+.hero-float{left:-3px;width:45%;border-width:5px}.hero-float img{height:clamp(92px,28vw,125px)}
+.hero-video{min-height:0;padding:66px 0 70px}
+.hero-video-bg iframe{width:177.78vh;height:100vh;min-width:100vw;min-height:56.25vw;opacity:.5}
+.hero-video-shade{background:linear-gradient(90deg,rgba(7,17,27,.88),rgba(7,17,27,.68)),linear-gradient(0deg,rgba(7,17,27,.45),transparent)}
+.section{padding:62px 0}.section-head{margin-bottom:30px}
+.service,.cap-card{padding:23px;min-height:0}.service h3{margin-top:15px}
+.feature-project{margin-top:22px}.feature-project .photo img{width:100%;height:220px;min-height:0;object-fit:cover}
+.feature-copy{padding:24px}.feature-copy h3{font-size:1.85rem}
+.cake-project{grid-template-columns:minmax(0,1fr)}.cake-project>img{width:100%;height:210px;min-height:0;max-height:none;object-fit:cover}
+.cake-project-copy{padding:21px;align-items:flex-start}.cake-project-copy h3{font-size:1.35rem}
+.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gallery img{aspect-ratio:1.15;object-fit:cover}
+.projects-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.project-copy{padding:13px}
+.project-copy h3{font-size:.98rem;line-height:1.2}.project-copy p{font-size:.78rem;line-height:1.45}
+.clinic-card img{width:100%;height:auto}.clinic-copy{padding:20px}.clinic-side img{width:100%;aspect-ratio:1.5}
+.pricing-grid{gap:15px;margin-top:28px}.price-card{padding:25px}.price-card h3{font-size:1.75rem}
+.price{font-size:2rem;line-height:1.15}.features{font-size:.88rem;gap:11px}.price-card .btn{width:100%;min-height:48px}
+.popular{position:static;display:inline-flex;margin:0 0 16px}
+.why-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;margin-top:32px}
+.why-item h3{font-size:1rem}.why-item p{font-size:.82rem;line-height:1.5}
+.estimator{padding:20px;border-radius:19px}.range-label{align-items:flex-start;flex-direction:column;gap:4px}
+.range-label output{font-size:1rem}.estimator input[type=range]{min-height:30px}
+.estimate-result{display:grid;grid-template-columns:1fr;gap:15px;padding:20px}.estimate-result strong{font-size:1.7rem}
+.marketing-card img{height:190px}.marketing-copy{padding:22px}.marketing-copy h3{font-size:1.4rem}
+.service-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.service-step{padding:14px}
+.ai-demo-cta{padding:22px;gap:18px}.ai-demo-cta .btn{width:100%;min-height:48px;white-space:normal}
+.contact-card{padding:24px;gap:24px;border-radius:21px}
+.contact-details{border-left:0;border-top:1px solid var(--line);padding:22px 0 0;gap:18px}
+.contact-details strong{font-size:1.08rem}.footer{padding:24px 0}
+.footer-row{flex-direction:column;align-items:flex-start;gap:8px}
+.wa-float{right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:50px;height:50px}
+#musicToggle{left:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:50px;height:50px;font-size:18px}
+}
+@media(max-width:380px){
+.wrap{width:calc(100% - 26px)}.nav>.btn{padding:9px 10px;font-size:.7rem}.brand{font-size:.88rem}
+.brand-mark{width:31px;height:31px;flex-basis:31px}.projects-grid,.why-grid,.service-steps{grid-template-columns:minmax(0,1fr)}
+.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 </style>
 </head>
 <body>
@@ -41,8 +104,8 @@
 <div class="intro-brand-tag">CHROMEPET · CHENNAI</div>
 </div>
 </div>
-<audio id="introAudio" preload="auto" loop><source src="https://res.cloudinary.com/amtvhs6s/video/upload/The_Villain_Has_Arrived_Bodhi_Kalpak_Mass_Entry_Edit_Jailer_2_S.J._Suryah_-_Mohnish_efx.mp3" type="audio/mpeg"></audio>
-<button id="musicToggle" type="button" aria-label="Pause background music" title="Pause background music">♫</button>
+<audio id="introAudio" preload="auto"><source src="https://res.cloudinary.com/amtvhs6s/video/upload/The_Villain_Has_Arrived_Bodhi_Kalpak_Mass_Entry_Edit_Jailer_2_S.J._Suryah_-_Mohnish_efx.mp3" type="audio/mpeg"></audio>
+<button id="musicToggle" type="button" aria-label="Play music" title="Play music">▶</button>
 <header class="topbar"><div class="wrap nav">
 <a class="brand" href="#top"><span class="brand-mark">V</span><span>Vesora<small>CHROMEPET · CHENNAI</small></span></a>
 <nav class="navlinks" aria-label="Main navigation"><a href="#work">Websites</a><a href="#ai-agents">AI agents</a><a href="#marketing">Ads & marketing</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav>
@@ -110,9 +173,9 @@ function syncMusicButton(){
  if(!musicToggle||!introAudio)return;
  const playing=!introAudio.paused;
  musicToggle.classList.toggle("is-playing",playing);
- musicToggle.textContent=playing?"♫":"♪";
- musicToggle.setAttribute("aria-label",playing?"Pause background music":"Play background music");
- musicToggle.title=playing?"Pause background music":"Play background music";
+ musicToggle.textContent=playing?"Ⅱ":"▶";
+ musicToggle.setAttribute("aria-label",playing?"Pause music":"Play music");
+ musicToggle.title=playing?"Pause music":"Play music";
 }
 let audioFinished=false;
 async function startIntroAudio(){
@@ -152,8 +215,7 @@ function showCompanyLogo(){
 }
 document.body.classList.add("intro-lock");
 introVideo.addEventListener("playing",startIntroAudio);
-document.addEventListener("pointerdown",startIntroAudio,{passive:true});
-document.addEventListener("keydown",startIntroAudio);
+
 musicToggle.addEventListener("click",async()=>{
  if(audioFinished)return;
  if(introAudio.paused){await startIntroAudio();}else{introAudio.pause();syncMusicButton();}
