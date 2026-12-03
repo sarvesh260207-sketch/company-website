@@ -92,6 +92,22 @@ h2{font-size:clamp(2rem,8.5vw,2.8rem);line-height:1.1}.lead{font-size:.98rem;lin
 .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
+
+/* Mobile video framing, accessible intro controls and audio control */
+#musicToggle{z-index:1102;display:grid;place-items:center;line-height:1;touch-action:manipulation;-webkit-appearance:none;appearance:none}
+#skipIntro{position:fixed;top:calc(16px + env(safe-area-inset-top));right:calc(16px + env(safe-area-inset-right));z-index:1101;display:inline-flex;align-items:center;gap:10px;padding:11px 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(15,30,43,.82);backdrop-filter:blur(12px);color:#fff;font:700 .82rem "DM Sans",sans-serif;cursor:pointer;touch-action:manipulation}
+#skipIntro:active{transform:scale(.97)}
+@media(max-width:640px){
+ .hero-video{min-height:0;padding:56.25vw 0 62px;display:block}
+ .hero-video-bg{height:56.25vw;bottom:auto;overflow:hidden;background:#0b1824}
+ .hero-video-bg iframe{position:absolute;top:0;left:0;width:100%;height:100%;min-width:0;min-height:0;transform:none;opacity:.72}
+ .hero-video-shade{background:linear-gradient(0deg,rgba(7,17,27,.96),rgba(7,17,27,.12) 72%),linear-gradient(90deg,rgba(7,17,27,.22),rgba(7,17,27,.22))}
+ .hero-video .wrap{position:relative}
+ .intro-video{object-fit:contain;background:#05080c}
+ #musicToggle{left:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:54px;height:54px;font-size:20px;z-index:1102;box-shadow:0 5px 24px rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.85)}
+ #skipIntro{top:calc(14px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));min-height:44px;padding:11px 15px}
+}
+
 </style>
 </head>
 <body>
@@ -103,6 +119,7 @@ h2{font-size:clamp(2rem,8.5vw,2.8rem);line-height:1.1}.lead{font-size:.98rem;lin
 <div class="intro-brand-name">Vesora</div>
 <div class="intro-brand-tag">CHROMEPET · CHENNAI</div>
 </div>
+<button id="skipIntro" type="button" aria-label="Skip introduction">Skip intro <span aria-hidden="true">→</span></button>
 </div>
 <audio id="introAudio" preload="auto"><source src="https://res.cloudinary.com/amtvhs6s/video/upload/The_Villain_Has_Arrived_Bodhi_Kalpak_Mass_Entry_Edit_Jailer_2_S.J._Suryah_-_Mohnish_efx.mp3" type="audio/mpeg"></audio>
 <button id="musicToggle" type="button" aria-label="Play music" title="Play music">▶</button>
@@ -203,6 +220,15 @@ function fadeAndStopIntroAudio(){
  }
  if(elapsed>=18)introAudio.volume=0.82*((20-elapsed)/2);
 }
+function skipIntro(){
+ if(introFinished)return;
+ introFinished=true;
+ if(introVideo)introVideo.pause();
+ if(intro){intro.classList.add("is-leaving");setTimeout(()=>intro.remove(),350);}
+ document.body.classList.remove("intro-lock");
+}
+const skipIntroButton=document.getElementById("skipIntro");
+skipIntroButton.addEventListener("click",skipIntro);
 function showCompanyLogo(){
  if(introFinished||!intro)return;
  introFinished=true;
@@ -218,7 +244,13 @@ introVideo.addEventListener("playing",startIntroAudio);
 
 musicToggle.addEventListener("click",async()=>{
  if(audioFinished)return;
- if(introAudio.paused){await startIntroAudio();}else{introAudio.pause();syncMusicButton();}
+ if(introAudio.paused){
+  await startIntroAudio();
+  if(introAudio.paused&&!audioFinished){musicToggle.textContent="▶";musicToggle.setAttribute("aria-label","Tap to play music");}
+ }else{
+  introAudio.pause();
+  syncMusicButton();
+ }
 });
 introAudio.addEventListener("play",syncMusicButton);
 introAudio.addEventListener("timeupdate",fadeAndStopIntroAudio);
