@@ -26,6 +26,7 @@
 .intro-brand-name{font:800 clamp(1.8rem,4vw,2.6rem) Manrope,sans-serif;letter-spacing:-.05em;line-height:1}
 .intro-brand-tag{font:700 .72rem "DM Sans",sans-serif;letter-spacing:.2em;color:#71808a}
 .intro-shade{position:absolute;inset:0;background:transparent;pointer-events:none}
+#musicToggle{position:fixed;left:22px;bottom:22px;z-index:90;width:48px;height:48px;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:#172a3a;color:#fff;font:700 22px Manrope,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.18);cursor:pointer}#musicToggle.is-playing{background:#d6a86b;color:#172a3a}@media(max-width:640px){#musicToggle{left:16px;bottom:16px;width:46px;height:46px}}
 @keyframes introFadeIn{to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.intro-video{animation:none;opacity:1}}
 </style>
@@ -33,13 +34,15 @@
 <body>
 <div class="intro-screen" id="introScreen" aria-label="Vesora introduction">
 <video class="intro-video" id="introVideo" autoplay muted playsinline preload="auto"><source src="https://res.cloudinary.com/amtvhs6s/video/upload/gemini_generated_video_7a76fb7f.mp4" type="video/mp4"></video>
-<audio id="introAudio" preload="auto" loop><source src="https://res.cloudinary.com/amtvhs6s/video/upload/The_Villain_Has_Arrived_Bodhi_Kalpak_Mass_Entry_Edit_Jailer_2_S.J._Suryah_-_Mohnish_efx.mp3" type="audio/mpeg"></audio>
+
 <div class="intro-brand" id="introBrand" aria-label="Vesora company logo">
 <div class="intro-brand-mark" aria-hidden="true">V</div>
 <div class="intro-brand-name">Vesora</div>
 <div class="intro-brand-tag">CHROMEPET · CHENNAI</div>
 </div>
 </div>
+<audio id="introAudio" preload="auto" loop><source src="https://res.cloudinary.com/amtvhs6s/video/upload/The_Villain_Has_Arrived_Bodhi_Kalpak_Mass_Entry_Edit_Jailer_2_S.J._Suryah_-_Mohnish_efx.mp3" type="audio/mpeg"></audio>
+<button id="musicToggle" type="button" aria-label="Pause background music" title="Pause background music">♫</button>
 <header class="topbar"><div class="wrap nav">
 <a class="brand" href="#top"><span class="brand-mark">V</span><span>Vesora<small>CHROMEPET · CHENNAI</small></span></a>
 <nav class="navlinks" aria-label="Main navigation"><a href="#work">Websites</a><a href="#ai-agents">AI agents</a><a href="#marketing">Ads & marketing</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav>
@@ -101,32 +104,24 @@
 <footer class="footer"><div class="wrap footer-row"><strong style="font-family:Manrope">Vesora · Chromepet</strong><span>Websites for growing businesses · WhatsApp 6380394239</span><span>© <span id="year"></span> Vesora</span></div></footer>
 <a class="wa-float" href="https://wa.me/916380394239" target="_blank" rel="noreferrer" aria-label="Chat with us on WhatsApp">✆</a>
 <script>
-const intro=document.getElementById("introScreen"),introVideo=document.getElementById("introVideo"),introAudio=document.getElementById("introAudio");
-let introFinished=false,audioStarted=false,audioStarting=false,audioStopTimer=null,audioFadeTimer=null;
-function startIntroAudio(){
- if(!introAudio||audioStarted||audioStarting)return;
+const intro=document.getElementById("introScreen"),introVideo=document.getElementById("introVideo"),introAudio=document.getElementById("introAudio"),musicToggle=document.getElementById("musicToggle");
+let introFinished=false,audioStarted=false,audioStarting=false;
+function syncMusicButton(){
+ if(!musicToggle||!introAudio)return;
+ const playing=!introAudio.paused;
+ musicToggle.classList.toggle("is-playing",playing);
+ musicToggle.textContent=playing?"♫":"♪";
+ musicToggle.setAttribute("aria-label",playing?"Pause background music":"Play background music");
+ musicToggle.title=playing?"Pause background music":"Play background music";
+}
+async function startIntroAudio(){
+ if(!introAudio||!introAudio.paused||audioStarting)return;
  audioStarting=true;
  introAudio.loop=true;
  introAudio.volume=0.82;
- const attempt=introAudio.play();
- if(attempt&&typeof attempt.then==="function"){
-  attempt.then(()=>{audioStarted=true;audioStarting=false;}).catch(()=>{audioStarting=false;});
- }else{audioStarted=true;audioStarting=false;}
-}
-function fadeOutIntroAudio(){
- if(!introAudio||introAudio.paused)return;
- if(audioFadeTimer)clearInterval(audioFadeTimer);
- const initial=introAudio.volume,steps=30,interval=50;
- let step=0;
- audioFadeTimer=setInterval(()=>{
-  step++;
-  introAudio.volume=Math.max(0,initial*(1-step/steps));
-  if(step>=steps){
-   clearInterval(audioFadeTimer);audioFadeTimer=null;
-   introAudio.pause();introAudio.currentTime=0;introAudio.volume=0.82;
-   audioStarted=false;audioStarting=false;
-  }
- },interval);
+ try{await introAudio.play();audioStarted=true;}catch(e){/* Browsers may require a direct user tap before sound can start. */}
+ audioStarting=false;
+ syncMusicButton();
 }
 function showCompanyLogo(){
  if(introFinished||!intro)return;
@@ -136,16 +131,17 @@ function showCompanyLogo(){
   intro.classList.add("is-leaving");
   document.body.classList.remove("intro-lock");
   setTimeout(()=>intro.remove(),1000);
-  // Start the seven-second tail only after the intro overlay has fully faded away.
-  audioStopTimer=setTimeout(fadeOutIntroAudio,8000);
  },2400);
 }
 document.body.classList.add("intro-lock");
-// Try at video playback, and retry on the first real user gesture if autoplay audio is blocked.
 introVideo.addEventListener("playing",startIntroAudio);
-document.addEventListener("pointerdown",startIntroAudio);
-document.addEventListener("touchstart",startIntroAudio,{passive:true});
+document.addEventListener("pointerdown",startIntroAudio,{passive:true});
 document.addEventListener("keydown",startIntroAudio);
+musicToggle.addEventListener("click",async()=>{
+ if(introAudio.paused){await startIntroAudio();}else{introAudio.pause();syncMusicButton();}
+});
+introAudio.addEventListener("play",syncMusicButton);
+introAudio.addEventListener("pause",syncMusicButton);
 introVideo.addEventListener("ended",showCompanyLogo);
 introVideo.addEventListener("error",showCompanyLogo);
 document.getElementById("year").textContent=new Date().getFullYear();
