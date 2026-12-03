@@ -33,6 +33,7 @@
 <body>
 <div class="intro-screen" id="introScreen" aria-label="Vesora introduction">
 <video class="intro-video" id="introVideo" autoplay muted playsinline preload="auto"><source src="https://res.cloudinary.com/amtvhs6s/video/upload/gemini_generated_video_7a76fb7f.mp4" type="video/mp4"></video>
+<audio id="introAudio" preload="auto" loop><source src="https://res.cloudinary.com/amtvhs6s/video/upload/The_Villain_Has_Arrived_Bodhi_Kalpak_Mass_Entry_Edit_Jailer_2_S.J._Suryah_-_Mohnish_efx.mp3" type="audio/mpeg"></audio>
 <div class="intro-brand" id="introBrand" aria-label="Vesora company logo">
 <div class="intro-brand-mark" aria-hidden="true">V</div>
 <div class="intro-brand-name">Vesora</div>
@@ -100,10 +101,13 @@
 <footer class="footer"><div class="wrap footer-row"><strong style="font-family:Manrope">Vesora · Chromepet</strong><span>Websites for growing businesses · WhatsApp 6380394239</span><span>© <span id="year"></span> Vesora</span></div></footer>
 <a class="wa-float" href="https://wa.me/916380394239" target="_blank" rel="noreferrer" aria-label="Chat with us on WhatsApp">✆</a>
 <script>
-const intro=document.getElementById("introScreen"),introVideo=document.getElementById("introVideo");
-let introFinished=false;
-function showCompanyLogo(){if(introFinished||!intro)return;introFinished=true;intro.classList.add("show-brand");setTimeout(()=>{intro.classList.add("is-leaving");document.body.classList.remove("intro-lock");setTimeout(()=>intro.remove(),1000)},2400)}
+const intro=document.getElementById("introScreen"),introVideo=document.getElementById("introVideo"),introAudio=document.getElementById("introAudio");
+let introFinished=false,audioStarted=false,audioStopTimer=null;
+function startIntroAudio(){if(audioStarted||!introAudio)return;audioStarted=true;introAudio.volume=0.82;introAudio.play().catch(()=>{audioStarted=false;const retry=()=>{startIntroAudio();document.removeEventListener("pointerdown",retry);document.removeEventListener("keydown",retry)};document.addEventListener("pointerdown",retry,{once:true});document.addEventListener("keydown",retry,{once:true})})}
+function fadeOutIntroAudio(){if(!introAudio||introAudio.paused)return;const initial=introAudio.volume,steps=16,interval=50;let step=0;const fade=setInterval(()=>{step++;introAudio.volume=Math.max(0,initial*(1-step/steps));if(step>=steps){clearInterval(fade);introAudio.pause();introAudio.currentTime=0;introAudio.volume=0.82}},interval)}
+function showCompanyLogo(){if(introFinished||!intro)return;introFinished=true;intro.classList.add("show-brand");setTimeout(()=>{intro.classList.add("is-leaving");document.body.classList.remove("intro-lock");setTimeout(()=>intro.remove(),1000);audioStopTimer=setTimeout(fadeOutIntroAudio,2000)},2400)}
 document.body.classList.add("intro-lock");
+introVideo.addEventListener("play",startIntroAudio,{once:true});
 introVideo.addEventListener("ended",showCompanyLogo);
 introVideo.addEventListener("error",showCompanyLogo);
 document.getElementById("year").textContent=new Date().getFullYear();
