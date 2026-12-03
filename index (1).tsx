@@ -116,10 +116,10 @@ export const PRICING = [
     price: "₹45,000 – ₹60,000",
     line: "A complete ordering experience with live visibility and rich brand storytelling.",
     features: [
-      "Everything in Business",
+      "Everything in Starter",
       "Custom online ordering and delivery flow",
-      "Real-time order status tracking",
-      "Real-time analytics dashboard",
+      "Real-time order and delivery status tracking",
+      "Real-time business data and analytics dashboard",
       "Homepage hero video",
     ],
     featured: true,
@@ -542,7 +542,7 @@ function WhyUs() {
     },
     {
       title: "Built under budget",
-      body: "Clear package pricing from ₹5,000. Grow from a simple catalogue to full online ordering at your own pace.",
+      body: "Clear package pricing from ₹12,000. Start with a custom catalogue website and upgrade to online ordering and live business tools as you grow.",
     },
     {
       title: "Made in Chromepet",
