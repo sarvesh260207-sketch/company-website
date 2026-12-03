@@ -49,7 +49,7 @@
 <a class="btn btn-dark" href="https://wa.me/916380394239" target="_blank" rel="noreferrer">↗ DM 6380394239</a>
 </div></header>
 <main>
-<section class="hero hero-video" id="top"><div class="hero-video-bg" aria-hidden="true"><iframe src="https://www.youtube-nocookie.com/embed/uqkT66xvRPo?autoplay=1&mute=1&loop=1&playlist=uqkT66xvRPo&controls=0&modestbranding=1&playsinline=1" title="Abstract motion background" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1"></iframe></div><div class="hero-video-shade"></div><div class="wrap hero-grid">
+<section class="hero hero-video" id="top"><div class="hero-video-bg" aria-hidden="true"><iframe src="https://www.youtube-nocookie.com/embed/uqkT66xvRPo?autoplay=1&mute=1&controls=0&modestbranding=1&playsinline=1" title="Abstract motion background" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1"></iframe></div><div class="hero-video-shade"></div><div class="wrap hero-grid">
 <div class="hero-copy reveal"><p class="eyebrow">Website creation studio · Chromepet</p><h1>Websites, AI & growth — <em style="color:#d8b98c">built for your next level.</em></h1><p class="lead">From high-converting websites and AI voice agents to Meta ads and Instagram campaigns — we build the digital systems that help local businesses get discovered, win customers and run smarter.</p><div class="hero-actions"><a class="btn btn-dark" href="https://wa.me/916380394239" target="_blank" rel="noreferrer">WhatsApp us — 6380394239 ↗</a><a class="btn btn-outline" href="#work">Explore our work ↓</a></div></div>
 <div class="hero-visual reveal"><div class="hero-main"><img src="https://id-preview--00d0c600-6325-487f-bc16-d8ee273047ff.lovable.app/__l5e/assets-v1/ae43b607-7040-47da-b473-e581a3ec32e1/work-custom-cakes.jpg" alt="Custom cake ordering website design" fetchpriority="high"></div><div class="hero-float"><img src="https://id-preview--00d0c600-6325-487f-bc16-d8ee273047ff.lovable.app/__l5e/assets-v1/6d0a998b-d6a2-4a6f-93bb-d9a1f28b5db0/work-shop-cards.jpg" alt="Online shop product catalogue"></div></div>
 </div></section>
@@ -114,14 +114,31 @@ function syncMusicButton(){
  musicToggle.setAttribute("aria-label",playing?"Pause background music":"Play background music");
  musicToggle.title=playing?"Pause background music":"Play background music";
 }
+let audioFinished=false;
 async function startIntroAudio(){
- if(!introAudio||!introAudio.paused||audioStarting)return;
+ if(!introAudio||audioFinished||!introAudio.paused||audioStarting)return;
  audioStarting=true;
- introAudio.loop=true;
+ introAudio.loop=false;
+ if(introAudio.currentTime>=20){audioFinished=true;audioStarting=false;syncMusicButton();return;}
  introAudio.volume=0.82;
  try{await introAudio.play();audioStarted=true;}catch(e){/* Browsers may require a direct user tap before sound can start. */}
  audioStarting=false;
  syncMusicButton();
+}
+function fadeAndStopIntroAudio(){
+ if(!introAudio||audioFinished)return;
+ const elapsed=introAudio.currentTime;
+ if(elapsed>=20){
+  introAudio.volume=0;
+  introAudio.pause();
+  audioFinished=true;
+  musicToggle.disabled=true;
+  musicToggle.setAttribute("aria-label","Background music finished");
+  musicToggle.title="Background music finished";
+  syncMusicButton();
+  return;
+ }
+ if(elapsed>=18)introAudio.volume=0.82*((20-elapsed)/2);
 }
 function showCompanyLogo(){
  if(introFinished||!intro)return;
@@ -138,9 +155,11 @@ introVideo.addEventListener("playing",startIntroAudio);
 document.addEventListener("pointerdown",startIntroAudio,{passive:true});
 document.addEventListener("keydown",startIntroAudio);
 musicToggle.addEventListener("click",async()=>{
+ if(audioFinished)return;
  if(introAudio.paused){await startIntroAudio();}else{introAudio.pause();syncMusicButton();}
 });
 introAudio.addEventListener("play",syncMusicButton);
+introAudio.addEventListener("timeupdate",fadeAndStopIntroAudio);
 introAudio.addEventListener("pause",syncMusicButton);
 introVideo.addEventListener("ended",showCompanyLogo);
 introVideo.addEventListener("error",showCompanyLogo);
