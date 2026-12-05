@@ -240,7 +240,7 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 <body>
 <div class="intro-screen" id="introScreen" aria-label="Vesora introduction">
 <video class="intro-video" id="introVideo" autoplay muted playsinline preload="auto"><source src="https://res.cloudinary.com/amtvhs6s/video/upload/gemini_generated_video_7a76fb7f.mp4" type="video/mp4"></video>
-<audio id="introAudio" preload="auto"><source src="/assets/projects/vesora-intro-highbeat-10s%20(1).mp3" type="audio/mpeg"></audio>
+<audio id="introAudio" autoplay preload="auto"><source src="/assets/projects/vesora-intro-highbeat-10s%20(1).mp3" type="audio/mpeg"></audio>
 <button id="introSound" type="button" aria-pressed="false" aria-label="Sound off">♫ <span>OFF</span></button>
 
 
@@ -317,6 +317,9 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 <script>
 const intro=document.getElementById("introScreen"),introVideo=document.getElementById("introVideo");
 const introAudio=document.getElementById("introAudio");
+introAudio.addEventListener("playing",updateIntroSoundButton);
+introAudio.addEventListener("pause",updateIntroSoundButton);
+introAudio.addEventListener("ended",updateIntroSoundButton);
 let introFinished=false,introAudioTimer=null,introAudioFadeTimer=null,introAudioStarted=false,introAudioAttempting=false;
 function removeIntroAudioFallback(){
  document.removeEventListener("pointerdown",startIntroAudioOnFirstInteraction,true);
