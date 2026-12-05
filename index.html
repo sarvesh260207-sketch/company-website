@@ -183,8 +183,6 @@ h2{font-size:clamp(2rem,8.5vw,2.8rem);line-height:1.1}.lead{font-size:.98rem;lin
 </div>
 <button id="skipIntro" type="button" aria-label="Skip introduction">Skip intro <span aria-hidden="true">→</span></button>
 </div>
-<audio id="introAudio" preload="auto"><source src="https://res.cloudinary.com/amtvhs6s/video/upload/The_Villain_Has_Arrived_Bodhi_Kalpak_Mass_Entry_Edit_Jailer_2_S.J._Suryah_-_Mohnish_efx.mp3" type="audio/mpeg"></audio>
-<button id="musicToggle" type="button" aria-label="Play music" title="Play music">▶</button>
 <header class="topbar"><div class="wrap nav">
 <a class="brand" href="#top"><span class="brand-mark">V</span><span>Vesora<small>CHROMEPET · CHENNAI</small></span></a>
 <nav class="navlinks" id="primary-navigation" aria-label="Main navigation"><a href="#work">Websites</a><a href="#ai-agents">AI agents</a><a href="#marketing">Ads & marketing</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav>
@@ -248,42 +246,8 @@ h2{font-size:clamp(2rem,8.5vw,2.8rem);line-height:1.1}.lead{font-size:.98rem;lin
 <footer class="footer"><div class="wrap footer-row"><strong style="font-family:Manrope">Vesora · Chromepet</strong><span>Websites for growing businesses · WhatsApp 6380394239</span><span>© <span id="year"></span> Vesora</span></div></footer>
 <a class="wa-float" href="https://wa.me/916380394239" target="_blank" rel="noreferrer" aria-label="Chat with us on WhatsApp">✆</a>
 <script>
-const intro=document.getElementById("introScreen"),introVideo=document.getElementById("introVideo"),introAudio=document.getElementById("introAudio"),musicToggle=document.getElementById("musicToggle");
-let introFinished=false,audioStarted=false,audioStarting=false;
-function syncMusicButton(){
- if(!musicToggle||!introAudio)return;
- const playing=!introAudio.paused;
- musicToggle.classList.toggle("is-playing",playing);
- musicToggle.textContent=playing?"Ⅱ":"▶";
- musicToggle.setAttribute("aria-label",playing?"Pause music":"Play music");
- musicToggle.title=playing?"Pause music":"Play music";
-}
-let audioFinished=false;
-async function startIntroAudio(){
- if(!introAudio||audioFinished||!introAudio.paused||audioStarting)return;
- audioStarting=true;
- introAudio.loop=false;
- if(introAudio.currentTime>=20){audioFinished=true;audioStarting=false;syncMusicButton();return;}
- introAudio.volume=0.82;
- try{await introAudio.play();audioStarted=true;}catch(e){/* Browsers may require a direct user tap before sound can start. */}
- audioStarting=false;
- syncMusicButton();
-}
-function fadeAndStopIntroAudio(){
- if(!introAudio||audioFinished)return;
- const elapsed=introAudio.currentTime;
- if(elapsed>=20){
-  introAudio.volume=0;
-  introAudio.pause();
-  audioFinished=true;
-  musicToggle.disabled=true;
-  musicToggle.setAttribute("aria-label","Background music finished");
-  musicToggle.title="Background music finished";
-  syncMusicButton();
-  return;
- }
- if(elapsed>=18)introAudio.volume=0.82*((20-elapsed)/2);
-}
+const intro=document.getElementById("introScreen"),introVideo=document.getElementById("introVideo");
+let introFinished=false;
 function skipIntro(){
  if(introFinished)return;
  introFinished=true;
@@ -304,22 +268,7 @@ function showCompanyLogo(){
  },2400);
 }
 document.body.classList.add("intro-lock");
-introVideo.addEventListener("playing",startIntroAudio);
 
-musicToggle.addEventListener("click",async()=>{
- if(audioFinished)return;
- if(introAudio.paused){
-  await startIntroAudio();
-  if(introAudio.paused&&!audioFinished){musicToggle.textContent="▶";musicToggle.setAttribute("aria-label","Tap to play music");}
- }else{
-  introAudio.pause();
-  syncMusicButton();
- }
-});
-introAudio.addEventListener("play",syncMusicButton);
-introAudio.addEventListener("timeupdate",fadeAndStopIntroAudio);
-introAudio.addEventListener("pause",syncMusicButton);
-introVideo.addEventListener("ended",showCompanyLogo);
 introVideo.addEventListener("error",showCompanyLogo);
 document.getElementById("year").textContent=new Date().getFullYear();
 const money=n=>"₹"+Math.round(n).toLocaleString("en-IN");
