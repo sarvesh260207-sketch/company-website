@@ -322,25 +322,29 @@ function stopIntroAudio(){
  if(introAudio){introAudio.pause();introAudio.currentTime=0;}
 }
 async function startIntroAudio(){
- if(introFinished||introAudioStarted||!introAudio)return;
- introAudioStarted=true;
+ if(introFinished||introAudioStarted||!introAudio)return false;
  try{
   introAudio.currentTime=0;
   await introAudio.play();
+  introAudioStarted=true;
   introAudioTimer=setTimeout(stopIntroAudio,10000);
+  document.removeEventListener("pointerdown",startIntroAudioOnFirstInteraction,true);
+  document.removeEventListener("keydown",startIntroAudioOnFirstInteraction,true);
+  return true;
  }catch(error){
-  introAudioStarted=false;
+  // Audible autoplay may be blocked; retry on the visitor's first interaction.
+  return false;
  }
 }
 function startIntroAudioOnFirstInteraction(event){
  const skipButton=document.getElementById("skipIntro");
  if(skipButton&&skipButton.contains(event.target))return;
  startIntroAudio();
- document.removeEventListener("pointerdown",startIntroAudioOnFirstInteraction,true);
- document.removeEventListener("keydown",startIntroAudioOnFirstInteraction,true);
 }
 document.addEventListener("pointerdown",startIntroAudioOnFirstInteraction,true);
 document.addEventListener("keydown",startIntroAudioOnFirstInteraction,true);
+// Try immediately; browsers that block audible autoplay will use the interaction fallback.
+startIntroAudio();
 function skipIntro(){
  if(introFinished)return;
  introFinished=true;
