@@ -170,6 +170,45 @@ h2{font-size:clamp(2rem,8.5vw,2.8rem);line-height:1.1}.lead{font-size:.98rem;lin
 .project-live:hover{color:var(--blue);border-color:var(--blue)}
 .clinic-side{gap:12px}
 @media(max-width:640px){.cake-project>img{aspect-ratio:1.5}.project-actions{gap:14px}.cake-project-copy{padding:22px}}
+
+/* Vesora premium visual refresh — warm ivory, deep ink and champagne */
+:root{--ink:#142b39;--blue:#315d69;--muted:#66747a;--paper:#f5f1e9;--line:#ded8cb;--pale:#e7ece7;--gold:#c99b5b;--shadow:0 22px 65px rgba(20,43,57,.10)}
+body{background:radial-gradient(ellipse at 12% 18%,rgba(201,155,91,.10),transparent 30%),radial-gradient(ellipse at 88% 42%,rgba(74,112,112,.08),transparent 34%),var(--paper)}
+.topbar{background:rgba(248,245,238,.88);border-bottom-color:rgba(201,155,91,.24)}
+.brand-mark{background:linear-gradient(145deg,#193849,#0d202c);box-shadow:0 5px 16px rgba(20,43,57,.18)}
+.hero-video{background:#0b1c28}
+.hero-video-bg iframe{opacity:.52;filter:saturate(.72) contrast(1.08)}
+.hero-video-shade{background:linear-gradient(100deg,rgba(8,24,35,.96) 0%,rgba(12,34,44,.78) 55%,rgba(12,34,44,.42) 100%),radial-gradient(ellipse at 82% 18%,rgba(201,155,91,.20),transparent 42%)}
+.hero-video:after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,rgba(224,190,139,.8),transparent)}
+.hero-video .eyebrow{color:#e6c28f}
+.hero-video .btn-dark{background:linear-gradient(135deg,#e5c28f,#c99b5b);box-shadow:0 10px 28px rgba(201,155,91,.22)}
+.hero-video .btn-outline{border-color:rgba(229,212,184,.55);background:rgba(255,255,255,.04);backdrop-filter:blur(8px)}
+.hero-main,.hero-float{border-color:rgba(255,250,240,.9);box-shadow:0 24px 65px rgba(0,0,0,.26)}
+#services{position:relative;isolation:isolate;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(231,225,213,.58))}
+#services:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 8% 22%,rgba(201,155,91,.14),transparent 28%),radial-gradient(ellipse at 94% 76%,rgba(49,93,105,.10),transparent 32%)}
+#services .section-head{max-width:760px}
+#services .service{position:relative;background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(250,247,240,.94));border-color:rgba(201,155,91,.28);box-shadow:0 14px 36px rgba(28,48,54,.055);overflow:hidden}
+#services .service:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,#c99b5b,#e7d4b3,transparent 85%);opacity:.8}
+#services .service-icon{background:linear-gradient(145deg,#e8eee8,#f2e7d5);color:#315d69;border:1px solid rgba(201,155,91,.18)}
+#services .service:hover{border-color:rgba(201,155,91,.62);box-shadow:0 22px 48px rgba(28,48,54,.11)}
+.work{background:linear-gradient(135deg,#e9e5dc,#eff0e9 52%,#e6e9e3);border-color:#d9d4c8}
+.work .feature-project,.work .cake-project,.work .project,.work .clinic-card{box-shadow:0 16px 42px rgba(20,43,57,.075);border-color:rgba(201,155,91,.22)}
+.section-head .eyebrow,.subhead .eyebrow{color:#8e6938}
+.price-card{background:linear-gradient(145deg,#fffefa,#f8f4eb);border-color:#dfd3bf}
+.price-card.featured{background:linear-gradient(145deg,#173747,#0e2431);border-color:#b88b50;box-shadow:0 24px 60px rgba(12,36,49,.22)}
+.why{background:radial-gradient(ellipse at 85% 12%,rgba(201,155,91,.18),transparent 34%),linear-gradient(135deg,#102a38,#0b1c27)}
+.contact-card{background:linear-gradient(135deg,#fffefa,#f5f0e5);border-color:rgba(201,155,91,.28)}
+.footer{background:#091923}
+.intro-screen{background:#091923}
+.intro-video{filter:brightness(.72) saturate(.78) contrast(1.12)}
+.intro-brand{background:radial-gradient(ellipse at 50% 40%,rgba(201,155,91,.16),transparent 42%),linear-gradient(145deg,#102d3b,#081923);color:#fff}
+.intro-brand-mark{background:linear-gradient(145deg,#e7c48f,#b98649);color:#132b38;box-shadow:0 18px 50px rgba(201,155,91,.24);border:1px solid rgba(255,255,255,.4)}
+.intro-brand-tag{color:#d8c29f}
+#introSound{position:fixed;top:calc(16px + env(safe-area-inset-top));left:calc(16px + env(safe-area-inset-left));z-index:1101;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:10px 16px;border:1px solid rgba(231,196,143,.55);border-radius:999px;background:rgba(9,25,35,.62);backdrop-filter:blur(14px);color:#f4dfbd;font:700 .82rem "DM Sans",sans-serif;cursor:pointer;box-shadow:0 8px 26px rgba(0,0,0,.18)}
+#introSound[aria-pressed="true"]{background:linear-gradient(135deg,#e7c48f,#bf9156);color:#102a38;border-color:#f3dfbf}
+#skipIntro{background:rgba(9,25,35,.62);border-color:rgba(231,196,143,.48);color:#f6e8d1;backdrop-filter:blur(14px)}
+@media(max-width:640px){#introSound{top:calc(14px + env(safe-area-inset-top));left:calc(12px + env(safe-area-inset-left));padding:10px 13px}#skipIntro{right:calc(12px + env(safe-area-inset-right))}}
+
 </style>
 </head>
 <body>
@@ -181,6 +220,7 @@ h2{font-size:clamp(2rem,8.5vw,2.8rem);line-height:1.1}.lead{font-size:.98rem;lin
 <div class="intro-brand-name">Vesora</div>
 <div class="intro-brand-tag">CHROMEPET · CHENNAI</div>
 </div>
+<button id="introSound" type="button" aria-pressed="false" aria-label="Enable intro sound">♫ <span>Enable sound</span></button>
 <button id="skipIntro" type="button" aria-label="Skip introduction">Skip intro <span aria-hidden="true">→</span></button>
 </div>
 <header class="topbar"><div class="wrap nav">
@@ -252,6 +292,7 @@ function skipIntro(){
  if(introFinished)return;
  introFinished=true;
  if(introVideo)introVideo.pause();
+ stopIntroSound();
  if(intro){intro.classList.add("is-leaving");setTimeout(()=>intro.remove(),350);}
  document.body.classList.remove("intro-lock");
 }
@@ -259,6 +300,7 @@ const skipIntroButton=document.getElementById("skipIntro");
 skipIntroButton.addEventListener("click",skipIntro);
 function showCompanyLogo(){
  if(introFinished||!intro)return;
+ stopIntroSound();
  introFinished=true;
  intro.classList.add("show-brand");
  setTimeout(()=>{
@@ -267,6 +309,58 @@ function showCompanyLogo(){
   setTimeout(()=>intro.remove(),1000);
  },2400);
 }
+
+const introSoundButton=document.getElementById("introSound");
+let ambientContext=null,ambientMaster=null,ambientTimer=null,ambientEnabled=false;
+const ambientChords=[[130.81,164.81,196.00],[110.00,146.83,174.61],[98.00,130.81,164.81],[116.54,146.83,174.61]];
+let ambientChordIndex=0;
+function playAmbientChord(){
+ if(!ambientEnabled||!ambientContext||!ambientMaster)return;
+ const now=ambientContext.currentTime;
+ const chord=ambientChords[ambientChordIndex++%ambientChords.length];
+ chord.forEach((frequency,index)=>{
+  const osc=ambientContext.createOscillator(),gain=ambientContext.createGain();
+  osc.type=index===0?"sine":"triangle";
+  osc.frequency.value=frequency;
+  osc.detune.value=index===2?3:-2;
+  gain.gain.setValueAtTime(0.0001,now);
+  gain.gain.linearRampToValueAtTime(index===0?0.12:0.045,now+1.4);
+  gain.gain.setTargetAtTime(0.0001,now+3.0,1.1);
+  osc.connect(gain);gain.connect(ambientMaster);
+  osc.start(now);osc.stop(now+7);
+ });
+}
+async function toggleIntroSound(){
+ if(ambientEnabled){
+  ambientEnabled=false;
+  if(ambientTimer)clearInterval(ambientTimer);
+  if(ambientMaster&&ambientContext){ambientMaster.gain.setTargetAtTime(0.0001,ambientContext.currentTime,.25);}
+  introSoundButton.setAttribute("aria-pressed","false");
+  introSoundButton.querySelector("span").textContent="Enable sound";
+  return;
+ }
+ const AudioCtx=window.AudioContext||window.webkitAudioContext;
+ if(!AudioCtx){introSoundButton.querySelector("span").textContent="Sound unavailable";return;}
+ ambientContext=ambientContext||new AudioCtx();
+ await ambientContext.resume();
+ ambientMaster=ambientMaster||ambientContext.createGain();
+ ambientMaster.gain.value=0.0001;
+ ambientMaster.connect(ambientContext.destination);
+ ambientMaster.gain.setTargetAtTime(.22,ambientContext.currentTime,.8);
+ ambientEnabled=true;ambientChordIndex=0;
+ playAmbientChord();
+ ambientTimer=setInterval(playAmbientChord,3900);
+ introSoundButton.setAttribute("aria-pressed","true");
+ introSoundButton.querySelector("span").textContent="Sound on";
+}
+function stopIntroSound(){
+ ambientEnabled=false;
+ if(ambientTimer)clearInterval(ambientTimer);
+ if(ambientMaster&&ambientContext)ambientMaster.gain.setTargetAtTime(0.0001,ambientContext.currentTime,.18);
+ if(introSoundButton){introSoundButton.setAttribute("aria-pressed","false");introSoundButton.querySelector("span").textContent="Enable sound";}
+}
+introSoundButton.addEventListener("click",toggleIntroSound);
+
 document.body.classList.add("intro-lock");
 
 introVideo.addEventListener("error",showCompanyLogo);
