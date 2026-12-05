@@ -226,6 +226,14 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 .contact-card{background:linear-gradient(145deg,rgba(250,253,253,.97),rgba(232,241,244,.97))}
 @media(prefers-reduced-motion:no-preference){body:before{animation:techGlow 18s ease-in-out infinite alternate}@keyframes techGlow{from{opacity:.52}to{opacity:.82}}}
 
+
+#siteSound{position:fixed;z-index:1000;left:24px;bottom:24px;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 19px;border:1px solid rgba(201,155,91,.58);border-radius:999px;background:rgba(13,37,51,.94);color:#f5e4c9;font:700 .84rem "DM Sans",sans-serif;letter-spacing:.01em;box-shadow:0 12px 32px rgba(8,28,40,.24);backdrop-filter:blur(14px);cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+#siteSound:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(8,28,40,.3)}
+#siteSound[aria-pressed="true"]{background:linear-gradient(135deg,#d9b477,#b98649);color:#102a38;border-color:#f0d7ad}
+#siteSound:focus-visible,#introSound:focus-visible{outline:3px solid #65b5c8;outline-offset:4px}
+#siteSound[aria-pressed="true"]:before{content:"";width:7px;height:7px;border-radius:50%;background:#163b49;box-shadow:0 0 0 4px rgba(22,59,73,.13)}
+@media(max-width:640px){#siteSound{left:14px;bottom:14px;min-height:46px;padding:0 15px}}
+
 </style>
 </head>
 <body>
@@ -238,6 +246,7 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 <div class="intro-brand-tag">CHROMEPET · CHENNAI</div>
 </div>
 <button id="introSound" type="button" aria-pressed="false" aria-label="Enable intro sound">♫ <span>Enable sound</span></button>
+<button id="siteSound" type="button" aria-pressed="false" aria-label="Play Vesora background music">♫ <span>Play music</span></button>
 <button id="skipIntro" type="button" aria-label="Skip introduction">Skip intro <span aria-hidden="true">→</span></button>
 </div>
 <header class="topbar"><div class="wrap nav">
@@ -327,56 +336,74 @@ function showCompanyLogo(){
  },2400);
 }
 
+
 const introSoundButton=document.getElementById("introSound");
-let ambientContext=null,ambientMaster=null,ambientTimer=null,ambientEnabled=false;
-const ambientChords=[[130.81,164.81,196.00],[110.00,146.83,174.61],[98.00,130.81,164.81],[116.54,146.83,174.61]];
-let ambientChordIndex=0;
-function playAmbientChord(){
- if(!ambientEnabled||!ambientContext||!ambientMaster)return;
- const now=ambientContext.currentTime;
- const chord=ambientChords[ambientChordIndex++%ambientChords.length];
- chord.forEach((frequency,index)=>{
-  const osc=ambientContext.createOscillator(),gain=ambientContext.createGain();
-  osc.type=index===0?"sine":"triangle";
-  osc.frequency.value=frequency;
-  osc.detune.value=index===2?3:-2;
-  gain.gain.setValueAtTime(0.0001,now);
-  gain.gain.linearRampToValueAtTime(index===0?0.12:0.045,now+1.4);
-  gain.gain.setTargetAtTime(0.0001,now+3.0,1.1);
-  osc.connect(gain);gain.connect(ambientMaster);
-  osc.start(now);osc.stop(now+7);
+const siteSoundButton=document.getElementById("siteSound");
+let ambientContext=null,ambientMaster=null,ambientTimer=null,ambientEnabled=false,melodyTimer=null,melodyStep=0;
+const soundButtons=[introSoundButton,siteSoundButton].filter(Boolean);
+const progressions=[
+ {chord:[130.81,164.81,196.00],bass:65.41,melody:[392.00,493.88,587.33,493.88,440.00,392.00,329.63,392.00]},
+ {chord:[110.00,146.83,174.61],bass:55.00,melody:[349.23,440.00,523.25,440.00,392.00,349.23,293.66,349.23]},
+ {chord:[98.00,130.81,164.81],bass:49.00,melody:[329.63,392.00,493.88,392.00,349.23,329.63,261.63,329.63]},
+ {chord:[116.54,146.83,174.61],bass:58.27,melody:[349.23,440.00,523.25,587.33,523.25,440.00,392.00,440.00]}
+];
+function syncSoundButtons(){
+ soundButtons.forEach(button=>{
+  button.setAttribute("aria-pressed",String(ambientEnabled));
+  button.setAttribute("aria-label",ambientEnabled?"Pause Vesora background music":"Play Vesora background music");
+  const label=button.querySelector("span");
+  if(label)label.textContent=ambientEnabled?"Music on":"Play music";
  });
+}
+function playSoftNote(frequency,when,duration,volume,type="sine"){
+ const osc=ambientContext.createOscillator(),gain=ambientContext.createGain();
+ osc.type=type;osc.frequency.setValueAtTime(frequency,when);
+ gain.gain.setValueAtTime(.0001,when);
+ gain.gain.exponentialRampToValueAtTime(volume,when+.08);
+ gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
+ osc.connect(gain);gain.connect(ambientMaster);
+ osc.start(when);osc.stop(when+duration+.04);
+}
+function playMusicPhrase(){
+ if(!ambientEnabled||!ambientContext||!ambientMaster)return;
+ const now=ambientContext.currentTime,bar=progressions[Math.floor(melodyStep/8)%progressions.length];
+ if(melodyStep%8===0){
+  bar.chord.forEach((f,i)=>playSoftNote(f,now,3.2,i===0?.045:.022,"sine"));
+  playSoftNote(bar.bass,now,2.8,.055,"triangle");
+ }
+ const note=bar.melody[melodyStep%8];
+ playSoftNote(note,now+.12,1.05,.035,"sine");
+ if(melodyStep%4===2)playSoftNote(note*2,now+.18,.65,.009,"sine");
+ melodyStep++;
 }
 async function toggleIntroSound(){
  if(ambientEnabled){
   ambientEnabled=false;
   if(ambientTimer)clearInterval(ambientTimer);
-  if(ambientMaster&&ambientContext){ambientMaster.gain.setTargetAtTime(0.0001,ambientContext.currentTime,.25);}
-  introSoundButton.setAttribute("aria-pressed","false");
-  introSoundButton.querySelector("span").textContent="Enable sound";
-  return;
+  if(ambientMaster&&ambientContext)ambientMaster.gain.setTargetAtTime(.0001,ambientContext.currentTime,.22);
+  syncSoundButtons();return;
  }
  const AudioCtx=window.AudioContext||window.webkitAudioContext;
- if(!AudioCtx){introSoundButton.querySelector("span").textContent="Sound unavailable";return;}
+ if(!AudioCtx){soundButtons.forEach(b=>{const l=b.querySelector("span");if(l)l.textContent="Audio unavailable";});return;}
  ambientContext=ambientContext||new AudioCtx();
  await ambientContext.resume();
  ambientMaster=ambientMaster||ambientContext.createGain();
- ambientMaster.gain.value=0.0001;
+ ambientMaster.gain.cancelScheduledValues(ambientContext.currentTime);
+ ambientMaster.gain.setValueAtTime(.0001,ambientContext.currentTime);
+ ambientMaster.gain.setTargetAtTime(.72,ambientContext.currentTime,.7);
  ambientMaster.connect(ambientContext.destination);
- ambientMaster.gain.setTargetAtTime(.22,ambientContext.currentTime,.8);
- ambientEnabled=true;ambientChordIndex=0;
- playAmbientChord();
- ambientTimer=setInterval(playAmbientChord,3900);
- introSoundButton.setAttribute("aria-pressed","true");
- introSoundButton.querySelector("span").textContent="Sound on";
+ ambientEnabled=true;melodyStep=0;
+ playMusicPhrase();
+ ambientTimer=setInterval(playMusicPhrase,850);
+ syncSoundButtons();
 }
 function stopIntroSound(){
- ambientEnabled=false;
- if(ambientTimer)clearInterval(ambientTimer);
- if(ambientMaster&&ambientContext)ambientMaster.gain.setTargetAtTime(0.0001,ambientContext.currentTime,.18);
- if(introSoundButton){introSoundButton.setAttribute("aria-pressed","false");introSoundButton.querySelector("span").textContent="Enable sound";}
+ if(ambientEnabled&&ambientMaster&&ambientContext){
+  ambientMaster.gain.setTargetAtTime(.0001,ambientContext.currentTime,.2);
+ }
 }
-introSoundButton.addEventListener("click",toggleIntroSound);
+soundButtons.forEach(button=>button.addEventListener("click",toggleIntroSound));
+
 
 document.body.classList.add("intro-lock");
 
