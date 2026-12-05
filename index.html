@@ -241,6 +241,7 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 <div class="intro-screen" id="introScreen" aria-label="Vesora introduction">
 <video class="intro-video" id="introVideo" autoplay muted playsinline preload="auto"><source src="https://res.cloudinary.com/amtvhs6s/video/upload/gemini_generated_video_7a76fb7f.mp4" type="video/mp4"></video>
 <audio id="introAudio" preload="auto"><source src="/assets/projects/vesora-intro-highbeat-10s%20(1).mp3" type="audio/mpeg"></audio>
+<button id="introSound" type="button" aria-pressed="false" aria-label="Turn intro sound on">♫ <span>Turn sound on</span></button>
 
 
 <div class="intro-brand" id="introBrand" aria-label="Vesora company logo">
@@ -321,11 +322,25 @@ function removeIntroAudioFallback(){
  document.removeEventListener("pointerdown",startIntroAudioOnFirstInteraction,true);
  document.removeEventListener("keydown",startIntroAudioOnFirstInteraction,true);
 }
+function updateIntroSoundButton(){
+ const button=document.getElementById("introSound");
+ if(!button)return;
+ const playing=!!introAudio&&!introAudio.paused&&!introAudio.ended;
+ button.setAttribute("aria-pressed",String(playing));
+ button.setAttribute("aria-label",playing?"Turn intro sound off":"Turn intro sound on");
+ const label=button.querySelector("span");
+ if(label)label.textContent=playing?"Turn sound off":"Turn sound on";
+}
+function hideIntroSoundButton(){
+ const button=document.getElementById("introSound");
+ if(button)button.hidden=true;
+}
 function stopIntroAudio(){
  if(introAudioTimer){clearTimeout(introAudioTimer);introAudioTimer=null;}
  if(introAudioFadeTimer){clearInterval(introAudioFadeTimer);introAudioFadeTimer=null;}
  if(introAudio){introAudio.pause();introAudio.currentTime=0;introAudio.volume=1;}
  introAudioStarted=false;
+ updateIntroSoundButton();
 }
 function fadeOutIntroAudio(duration=900){
  if(introAudioTimer){clearTimeout(introAudioTimer);introAudioTimer=null;}
@@ -343,6 +358,7 @@ function fadeOutIntroAudio(duration=900){
    introAudio.currentTime=0;
    introAudio.volume=1;
    introAudioStarted=false;
+   updateIntroSoundButton();
   }
  },40);
 }
@@ -371,9 +387,20 @@ async function startIntroAudio(){
 }
 function startIntroAudioOnFirstInteraction(event){
  const skipButton=document.getElementById("skipIntro");
- if(skipButton&&skipButton.contains(event.target))return;
+ const soundButton=document.getElementById("introSound");
+ if((skipButton&&skipButton.contains(event.target))||(soundButton&&soundButton.contains(event.target)))return;
  startIntroAudio();
 }
+const introSoundButton=document.getElementById("introSound");
+introSoundButton.addEventListener("click",()=>{
+ if(introFinished)return;
+ if(introAudio&&!introAudio.paused&&!introAudio.ended){
+  stopIntroAudio();
+  removeIntroAudioFallback();
+ }else{
+  startIntroAudio();
+ }
+});
 // Attempt audible autoplay immediately; if blocked, retry on the first visitor gesture.
 document.addEventListener("pointerdown",startIntroAudioOnFirstInteraction,true);
 document.addEventListener("keydown",startIntroAudioOnFirstInteraction,true);
@@ -382,6 +409,7 @@ function skipIntro(){
  if(introFinished)return;
  introFinished=true;
  removeIntroAudioFallback();
+ hideIntroSoundButton();
  stopIntroAudio();
  if(introVideo)introVideo.pause();
  if(intro){intro.classList.add("is-leaving");setTimeout(()=>intro.remove(),350);}
@@ -393,6 +421,7 @@ function showCompanyLogo(){
  if(introFinished||!intro)return;
  introFinished=true;
  removeIntroAudioFallback();
+ hideIntroSoundButton();
  // Fade the intro soundtrack down in sync with the Vesora logo fade-in.
  fadeOutIntroAudio(900);
  intro.classList.add("show-brand");
