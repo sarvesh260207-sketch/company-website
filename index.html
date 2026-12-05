@@ -246,8 +246,6 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 <div class="intro-brand-tag">CHROMEPET · CHENNAI</div>
 </div>
 
-<audio id="introAudio" preload="auto"><source src="assets/vesora-intro-music-10s.mp3" type="audio/mpeg"></audio>
-<button id="siteSound" type="button" aria-pressed="false" aria-label="Play intro with music">♫ <span>Play intro with music</span></button>
 <button id="skipIntro" type="button" aria-label="Skip introduction">Skip intro <span aria-hidden="true">→</span></button>
 </div>
 <header class="topbar"><div class="wrap nav">
@@ -319,7 +317,6 @@ function skipIntro(){
  if(introFinished)return;
  introFinished=true;
  if(introVideo)introVideo.pause();
- stopIntroAudio();
  if(intro){intro.classList.add("is-leaving");setTimeout(()=>intro.remove(),350);}
  document.body.classList.remove("intro-lock");
 }
@@ -338,43 +335,11 @@ function showCompanyLogo(){
 }
 
 
-const introAudio=document.getElementById("introAudio");
-const siteSoundButton=document.getElementById("siteSound");
-let introAudioStarted=false;
-async function startIntroWithMusic(){
- if(!introAudio||!introVideo)return;
- try{
-  introAudio.currentTime=0;
-  introVideo.currentTime=0;
-  introVideo.muted=true;
-  await introVideo.play();
-  await introAudio.play();
-  introAudioStarted=true;
-  siteSoundButton.setAttribute("aria-pressed","true");
-  siteSoundButton.setAttribute("aria-label","Intro music playing");
-  const label=siteSoundButton.querySelector("span");
-  if(label)label.textContent="Music playing";
-  siteSoundButton.hidden=true;
- }catch(error){
-  siteSoundButton.hidden=false;
-  const label=siteSoundButton.querySelector("span");
-  if(label)label.textContent="Tap to play intro music";
- }
-}
-function stopIntroAudio(){
- if(introAudio){introAudio.pause();introAudio.currentTime=0;}
- introAudioStarted=false;
-}
-siteSoundButton.addEventListener("click",startIntroWithMusic);
-introAudio.addEventListener("ended",()=>{
- introAudioStarted=false;
-});
 
 
 document.body.classList.add("intro-lock");
 
 introVideo.addEventListener("error",showCompanyLogo);
-introVideo.addEventListener("ended",()=>{stopIntroAudio();showCompanyLogo();});
 introVideo.addEventListener("ended",showCompanyLogo);
 document.getElementById("year").textContent=new Date().getFullYear();
 const money=n=>"₹"+Math.round(n).toLocaleString("en-IN");
