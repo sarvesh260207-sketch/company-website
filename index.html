@@ -318,7 +318,7 @@ function skipIntro(){
  if(introFinished)return;
  introFinished=true;
  if(introVideo)introVideo.pause();
- stopIntroSound();
+ // Music continues after the intro; the floating control remains available.
  if(intro){intro.classList.add("is-leaving");setTimeout(()=>intro.remove(),350);}
  document.body.classList.remove("intro-lock");
 }
@@ -326,7 +326,7 @@ const skipIntroButton=document.getElementById("skipIntro");
 skipIntroButton.addEventListener("click",skipIntro);
 function showCompanyLogo(){
  if(introFinished||!intro)return;
- stopIntroSound();
+ // Music continues after the intro; the floating control remains available.
  introFinished=true;
  intro.classList.add("show-brand");
  setTimeout(()=>{
