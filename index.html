@@ -246,7 +246,8 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 <div class="intro-brand-tag">CHROMEPET · CHENNAI</div>
 </div>
 
-<button id="siteSound" type="button" aria-pressed="false" aria-label="Play Vesora background music">♫ <span>Play music</span></button>
+<audio id="introAudio" preload="auto"><source src="assets/vesora-intro-music-10s.mp3" type="audio/mpeg"></audio>
+<button id="siteSound" type="button" aria-pressed="false" aria-label="Play intro with music">♫ <span>Play intro with music</span></button>
 <button id="skipIntro" type="button" aria-label="Skip introduction">Skip intro <span aria-hidden="true">→</span></button>
 </div>
 <header class="topbar"><div class="wrap nav">
@@ -318,7 +319,7 @@ function skipIntro(){
  if(introFinished)return;
  introFinished=true;
  if(introVideo)introVideo.pause();
- // Music continues after the intro; the floating control remains available.
+ stopIntroAudio();
  if(intro){intro.classList.add("is-leaving");setTimeout(()=>intro.remove(),350);}
  document.body.classList.remove("intro-lock");
 }
@@ -326,7 +327,7 @@ const skipIntroButton=document.getElementById("skipIntro");
 skipIntroButton.addEventListener("click",skipIntro);
 function showCompanyLogo(){
  if(introFinished||!intro)return;
- // Music continues after the intro; the floating control remains available.
+ stopIntroAudio();
  introFinished=true;
  intro.classList.add("show-brand");
  setTimeout(()=>{
@@ -337,77 +338,43 @@ function showCompanyLogo(){
 }
 
 
-const introSoundButton=document.getElementById("introSound");
+const introAudio=document.getElementById("introAudio");
 const siteSoundButton=document.getElementById("siteSound");
-let ambientContext=null,ambientMaster=null,ambientTimer=null,ambientEnabled=false,melodyTimer=null,melodyStep=0;
-const soundButtons=[introSoundButton,siteSoundButton].filter(Boolean);
-const progressions=[
- {chord:[130.81,164.81,196.00],bass:65.41,melody:[392.00,493.88,587.33,493.88,440.00,392.00,329.63,392.00]},
- {chord:[110.00,146.83,174.61],bass:55.00,melody:[349.23,440.00,523.25,440.00,392.00,349.23,293.66,349.23]},
- {chord:[98.00,130.81,164.81],bass:49.00,melody:[329.63,392.00,493.88,392.00,349.23,329.63,261.63,329.63]},
- {chord:[116.54,146.83,174.61],bass:58.27,melody:[349.23,440.00,523.25,587.33,523.25,440.00,392.00,440.00]}
-];
-function syncSoundButtons(){
- soundButtons.forEach(button=>{
-  button.setAttribute("aria-pressed",String(ambientEnabled));
-  button.setAttribute("aria-label",ambientEnabled?"Pause Vesora background music":"Play Vesora background music");
-  const label=button.querySelector("span");
-  if(label)label.textContent=ambientEnabled?"Music on":"Play music";
- });
-}
-function playSoftNote(frequency,when,duration,volume,type="sine"){
- const osc=ambientContext.createOscillator(),gain=ambientContext.createGain();
- osc.type=type;osc.frequency.setValueAtTime(frequency,when);
- gain.gain.setValueAtTime(.0001,when);
- gain.gain.exponentialRampToValueAtTime(volume,when+.08);
- gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
- osc.connect(gain);gain.connect(ambientMaster);
- osc.start(when);osc.stop(when+duration+.04);
-}
-function playMusicPhrase(){
- if(!ambientEnabled||!ambientContext||!ambientMaster)return;
- const now=ambientContext.currentTime,bar=progressions[Math.floor(melodyStep/8)%progressions.length];
- if(melodyStep%8===0){
-  bar.chord.forEach((f,i)=>playSoftNote(f,now,3.2,i===0?.045:.022,"sine"));
-  playSoftNote(bar.bass,now,2.8,.055,"triangle");
- }
- const note=bar.melody[melodyStep%8];
- playSoftNote(note,now+.12,1.05,.035,"sine");
- if(melodyStep%4===2)playSoftNote(note*2,now+.18,.65,.009,"sine");
- melodyStep++;
-}
-async function toggleIntroSound(){
- if(ambientEnabled){
-  ambientEnabled=false;
-  if(ambientTimer)clearInterval(ambientTimer);
-  if(ambientMaster&&ambientContext)ambientMaster.gain.setTargetAtTime(.0001,ambientContext.currentTime,.22);
-  syncSoundButtons();return;
- }
- const AudioCtx=window.AudioContext||window.webkitAudioContext;
- if(!AudioCtx){soundButtons.forEach(b=>{const l=b.querySelector("span");if(l)l.textContent="Audio unavailable";});return;}
- ambientContext=ambientContext||new AudioCtx();
- await ambientContext.resume();
- ambientMaster=ambientMaster||ambientContext.createGain();
- ambientMaster.gain.cancelScheduledValues(ambientContext.currentTime);
- ambientMaster.gain.setValueAtTime(.0001,ambientContext.currentTime);
- ambientMaster.gain.setTargetAtTime(.72,ambientContext.currentTime,.7);
- ambientMaster.connect(ambientContext.destination);
- ambientEnabled=true;melodyStep=0;
- playMusicPhrase();
- ambientTimer=setInterval(playMusicPhrase,850);
- syncSoundButtons();
-}
-function stopIntroSound(){
- if(ambientEnabled&&ambientMaster&&ambientContext){
-  ambientMaster.gain.setTargetAtTime(.0001,ambientContext.currentTime,.2);
+let introAudioStarted=false;
+async function startIntroWithMusic(){
+ if(!introAudio||!introVideo)return;
+ try{
+  introAudio.currentTime=0;
+  introVideo.currentTime=0;
+  introVideo.muted=true;
+  await introVideo.play();
+  await introAudio.play();
+  introAudioStarted=true;
+  siteSoundButton.setAttribute("aria-pressed","true");
+  siteSoundButton.setAttribute("aria-label","Intro music playing");
+  const label=siteSoundButton.querySelector("span");
+  if(label)label.textContent="Music playing";
+  siteSoundButton.hidden=true;
+ }catch(error){
+  siteSoundButton.hidden=false;
+  const label=siteSoundButton.querySelector("span");
+  if(label)label.textContent="Tap to play intro music";
  }
 }
-soundButtons.forEach(button=>button.addEventListener("click",toggleIntroSound));
+function stopIntroAudio(){
+ if(introAudio){introAudio.pause();introAudio.currentTime=0;}
+ introAudioStarted=false;
+}
+siteSoundButton.addEventListener("click",startIntroWithMusic);
+introAudio.addEventListener("ended",()=>{
+ introAudioStarted=false;
+});
 
 
 document.body.classList.add("intro-lock");
 
 introVideo.addEventListener("error",showCompanyLogo);
+introVideo.addEventListener("ended",()=>{stopIntroAudio();showCompanyLogo();});
 introVideo.addEventListener("ended",showCompanyLogo);
 document.getElementById("year").textContent=new Date().getFullYear();
 const money=n=>"₹"+Math.round(n).toLocaleString("en-IN");
