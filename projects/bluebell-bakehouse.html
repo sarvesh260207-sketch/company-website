@@ -1,63 +1,22 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f7f4">
-<meta name="description" content="Bluebell Bakehouse full-stack bakery e-commerce case study by Vesora: online ordering, custom cake requests, order tracking and Razorpay integration.">
-<title>Bluebell Bakehouse — Project Details | Vesora</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Bluebell Bakehouse case study by Vesora. A full-stack online bakery storefront bringing product discovery, custom cake requests, checkout and order visibility into one customer experience.">
+<title>Bluebell Bakehouse — Project Case Study | Vesora</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#172a3a;--blue:#244e68;--muted:#65727b;--paper:#f7f7f4;--line:#dce2e2;--pale:#eaf0ef;--gold:#d6a86b}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "DM Sans",sans-serif}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font:800 1.1rem Manrope,sans-serif;letter-spacing:-.04em}.brand span{display:inline-grid;place-items:center;background:var(--ink);color:white;border-radius:11px;width:36px;height:36px;margin-right:9px}.back{font-weight:700;color:var(--blue)}
-.hero{padding:64px 0 42px}.eyebrow{text-transform:uppercase;letter-spacing:.15em;font-size:.72rem;font-weight:800;color:var(--blue)}h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.045em;line-height:1.13}h1{font-size:clamp(2.7rem,6vw,5rem);max-width:850px;margin:12px 0 18px}h2{font-size:clamp(1.8rem,3.5vw,2.7rem);margin:0 0 12px}h3{margin:0 0 8px}.lead{font-size:1.1rem;color:var(--muted);max-width:780px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;padding:13px 20px;border-radius:999px;font-weight:800}.primary{background:var(--ink);color:white}.secondary{border:1px solid #b9c6ca}.hero-shot{margin-top:36px;border:8px solid white;border-radius:22px;overflow:hidden;box-shadow:0 20px 60px #172a3a18}.hero-shot img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:32px 0 65px}.fact,.panel{padding:22px;background:white;border:1px solid var(--line);border-radius:16px}.fact small{display:block;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-size:.68rem;font-weight:800}.fact strong{display:block;margin-top:6px;font:700 1rem Manrope}
-.section{padding:0 0 70px}.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:24px}.panel p{color:var(--muted);margin:0}.panel ul{padding-left:20px;color:var(--muted);margin:12px 0 0}.stack{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.stack span{background:var(--pale);color:var(--blue);border-radius:999px;padding:8px 13px;font-size:.82rem;font-weight:800}
-.note{background:var(--pale);border:1px solid #d5e0dc;border-radius:18px;padding:24px;color:#40525d;margin-top:22px}.note p{margin:8px 0 0}.foot{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:.88rem}
-@media(max-width:650px){.wrap{width:calc(100% - 30px)}.nav{height:66px}.hero{padding:45px 0 28px}.hero-shot{border-width:4px}.facts,.feature-grid{grid-template-columns:1fr}.facts{margin:22px 0 50px}.section{padding-bottom:52px}.actions .btn{width:100%;justify-content:center}}
+:root{--ink:#f7f4ef;--muted:#b7b0a7;--paper:#090909;--panel:#151313;--line:#39302d;--red:#a91f25;--gold:#e4b85e}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "DM Sans",sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font:800 1.1rem Manrope,sans-serif;letter-spacing:-.04em}.brand span{display:inline-grid;place-items:center;background:var(--red);color:white;border-radius:10px;width:36px;height:36px;margin-right:9px}.back{font-weight:700;color:var(--gold)}.hero{padding:64px 0 38px}.eyebrow{text-transform:uppercase;letter-spacing:.15em;font-size:.72rem;font-weight:800;color:var(--gold)}h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.045em;line-height:1.13}h1{font-size:clamp(2.7rem,6vw,5.2rem);max-width:900px;margin:12px 0 18px}h2{font-size:clamp(1.8rem,3.5vw,2.7rem);margin:0 0 12px}.lead{font-size:1.1rem;color:var(--muted);max-width:780px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;padding:13px 20px;border-radius:999px;font-weight:800}.primary{background:var(--red);color:white}.secondary{border:1px solid #62534a}.hero-shot{margin-top:36px;border:1px solid #55402c;border-radius:20px;overflow:hidden;box-shadow:0 24px 70px #000}.hero-shot img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0 70px}.fact,.panel{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:16px}.fact small{display:block;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-size:.68rem;font-weight:800}.fact strong{display:block;margin-top:6px;font:700 1rem Manrope}.section{padding:0 0 70px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}.panel h3{margin:0 0 8px}.panel p{color:var(--muted);margin:0}.notice{border-left:4px solid var(--gold);padding:18px 22px;background:#201b15;color:#e8dfd1;border-radius:0 12px 12px 0;margin:25px 0 0}.stack{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.stack span{background:#241e18;color:var(--gold);border:1px solid #493b2b;border-radius:999px;padding:8px 13px;font-size:.82rem;font-weight:800}.foot{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:.88rem}@media(max-width:650px){.wrap{width:calc(100% - 30px)}.nav{height:66px}.hero{padding:44px 0 28px}.facts,.grid{grid-template-columns:1fr}.facts{margin:22px 0 50px}.section{padding-bottom:52px}.actions .btn{width:100%;justify-content:center}.hero-shot img{aspect-ratio:4/3}}
 </style>
-</head>
-<body>
+</head><body>
 <header class="wrap nav"><a class="brand" href="../index.html"><span>V.</span>VESORA</a><a class="back" href="../index.html#work">← All projects</a></header>
 <main class="wrap">
-<section class="hero">
-<p class="eyebrow">Full-stack project · Bakery e-commerce</p>
-<h1>Bluebell Bakehouse</h1>
-<p class="lead">A full-stack online bakery storefront that brings product discovery, cake customisation, checkout and order visibility into one customer experience.</p>
-<div class="actions"><a class="btn primary" href="https://bakery-ecommerce-topaz.vercel.app/" target="_blank" rel="noopener noreferrer">Visit live website ↗</a><a class="btn secondary" href="../index.html#work">Back to portfolio</a></div>
-<div class="hero-shot"><img src="../assets/projects/bluebell-bakehouse-live.webp" alt="Bluebell Bakehouse storefront preview"></div>
-</section>
-<section class="facts">
-<div class="fact"><small>Project type</small><strong>Full-stack bakery e-commerce</strong></div>
-<div class="fact"><small>Core experience</small><strong>Online orders and custom cakes</strong></div>
-<div class="fact"><small>Payment integration</small><strong>Razorpay</strong></div>
-</section>
-<section class="section">
-<p class="eyebrow">Customer features</p><h2>From browsing to order updates</h2>
-<div class="feature-grid">
-<article class="panel"><h3>Online cake and product ordering</h3><p>Customers can browse the bakery catalogue, view product information and place orders through the website.</p></article>
-<article class="panel"><h3>Custom cake requests</h3><p>A dedicated request journey lets customers share their requirements for a personalised cake.</p></article>
-<article class="panel"><h3>Order status tracking</h3><p>Customers can check the progress of an order through the order-tracking experience.</p></article>
-<article class="panel"><h3>Razorpay payment integration</h3><p>Checkout includes a Razorpay payment integration for online payment processing.</p></article>
-<article class="panel"><h3>Customer and guest checkout</h3><p>The application supports customer accounts as well as a guest checkout journey.</p></article>
-<article class="panel"><h3>WhatsApp order notifications</h3><p>Planned notification workflow: automatically message customers on WhatsApp when an order is placed and when its status changes, subject to WhatsApp Business Platform setup and approval.</p></article>
-</div>
-<div class="note"><strong>WhatsApp notification status</strong><p>Automatic WhatsApp order confirmations and status-change messages are described as an integration scope, not a confirmed live feature. They should only be labelled live after the WhatsApp Business connection, message templates and end-to-end delivery tests are completed.</p></div>
-</section>
-<section class="section">
-<p class="eyebrow">Implementation</p><h2>What was built</h2>
-<div class="feature-grid">
-<article class="panel"><h3>Frontend</h3><p>Responsive storefront and customer flows using the Next.js App Router, React, TypeScript and Tailwind CSS.</p></article>
-<article class="panel"><h3>Backend and data</h3><p>Express and TypeScript API services backed by MongoDB Atlas for products, users, orders, custom cake requests and admin data.</p></article>
-<article class="panel"><h3>Authentication</h3><p>Customer and admin authentication using JWT-based sessions stored in secure HTTP-only cookies.</p></article>
-<article class="panel"><h3>Checkout and operations</h3><p>Order creation, guest checkout support, payment integration and administrative order/product workflows.</p></article>
-</div>
-</section>
-<section class="section">
-<p class="eyebrow">Technology stack</p><h2>Tools and technologies</h2>
-<div class="stack"><span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>Tailwind CSS 4</span><span>Express 5</span><span>MongoDB Atlas</span><span>Razorpay</span><span>JWT authentication</span></div>
-</section>
-</main>
-<footer class="foot"><div class="wrap">© <span id="year"></span> Vesora · Digital experiences for growing businesses</div></footer>
-<script>document.getElementById("year").textContent=new Date().getFullYear()</script>
-</body></html>
+<section class="hero"><p class="eyebrow">Full-stack project · Bakery e-commerce</p><h1>Bluebell Bakehouse</h1><p class="lead">A full-stack online bakery storefront bringing product discovery, custom cake requests, checkout and order visibility into one customer experience.</p>
+<div class="actions"><a class="btn primary" href="https://bakery-ecommerce-topaz.vercel.app/" target="_blank" rel="noopener noreferrer">Open website preview ↗</a><a class="btn secondary" href="../index.html#work">Back to portfolio</a></div>
+<div class="hero-shot"><img src="../assets/projects/bluebell-bakehouse-live.webp" alt="Bluebell Bakehouse storefront preview" loading="eager"></div></section>
+<section class="facts"><div class="fact"><small>Project type</small><strong>Full-stack bakery e-commerce</strong></div><div class="fact"><small>Core experience</small><strong>Online orders and custom cakes</strong></div><div class="fact"><small>Payments</small><strong>Razorpay integration</strong></div></section>
+<section class="section"><p class="eyebrow">Customer features</p><h2>From browsing to order updates</h2><div class="grid"><article class="panel"><h3>Online cake and product ordering</h3><p>Customers can browse the bakery catalogue, view product information and place orders through the website.</p></article><article class="panel"><h3>Custom cake requests</h3><p>A dedicated request journey lets customers share their requirements for a personalised cake.</p></article><article class="panel"><h3>Order status tracking</h3><p>Customers can check the progress of an order through the order-tracking experience.</p></article><article class="panel"><h3>Razorpay payment integration</h3><p>Checkout includes a Razorpay payment integration for online payment processing.</p></article><article class="panel"><h3>Customer and guest checkout</h3><p>The application supports customer accounts as well as a guest checkout journey.</p></article><article class="panel"><h3>WhatsApp order notifications</h3><p>Planned workflow: message customers when an order is placed and when its status changes, subject to WhatsApp Business setup and approval.</p></article></div><div class="notice"><strong>WhatsApp notification status:</strong> Automatic WhatsApp order confirmations and status-change messages are planned, not confirmed as live. The WhatsApp Business connection, approved templates and end-to-end delivery tests must be completed before this is described as a live feature.</div></section>
+<section class="section"><p class="eyebrow">Work completed</p><h2>What was implemented</h2><div class="notice">The application includes a responsive storefront, customer account and guest checkout flows, custom cake requests, order tracking, payment integration and administrative workflows.</div></section>
+<section class="section"><p class="eyebrow">Technology stack</p><h2>Built with a modern full-stack setup</h2><div class="stack"><span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>Tailwind CSS 4</span><span>Express 5</span><span>MongoDB Atlas</span><span>Razorpay</span><span>JWT authentication</span></div></section>
+</main><footer class="foot"><div class="wrap">© <span id="year"></span> Vesora · Digital experiences for growing businesses</div></footer><script>document.getElementById("year").textContent=new Date().getFullYear()</script></body></html>
