@@ -209,6 +209,23 @@ body{background:radial-gradient(ellipse at 12% 18%,rgba(201,155,91,.10),transpar
 #skipIntro{background:rgba(9,25,35,.62);border-color:rgba(231,196,143,.48);color:#f6e8d1;backdrop-filter:blur(14px)}
 @media(max-width:640px){#introSound{top:calc(14px + env(safe-area-inset-top));left:calc(12px + env(safe-area-inset-left));padding:10px 13px}#skipIntro{right:calc(12px + env(safe-area-inset-right))}}
 
+
+/* Vesora tech-layer background: circuit traces, node glow and cool mineral tones */
+body{position:relative;background:#edf2f4}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.72;background:
+ radial-gradient(circle at 14% 18%,rgba(44,119,145,.13),transparent 22%),
+ radial-gradient(circle at 88% 62%,rgba(91,112,174,.11),transparent 25%),
+ linear-gradient(rgba(38,91,112,.045) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(38,91,112,.045) 1px,transparent 1px);
+ background-size:auto,auto,42px 42px,42px 42px}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.19;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%233d8195' stroke-width='1.2' opacity='.72'%3E%3Cpath d='M0 70h58v42h48v38h54M420 300h-68v-44h-42v-62h-54M70 0v52h36v40h42v40M300 420v-54h-42v-38h-54'/%3E%3Cpath d='M0 330h38v-34h58v-44h40M420 80h-40v34h-62v44h-36'/%3E%3C/g%3E%3Cg fill='%23c99b5b'%3E%3Ccircle cx='160' cy='150' r='3'/%3E%3Ccircle cx='256' cy='194' r='3'/%3E%3Ccircle cx='136' cy='252' r='2.5'/%3E%3Ccircle cx='280' cy='114' r='2.5'/%3E%3C/g%3E%3C/svg%3E");background-size:420px 420px}
+#services{background:linear-gradient(180deg,rgba(239,245,247,.88),rgba(226,236,240,.91))}
+#services:before{background:radial-gradient(ellipse at 8% 22%,rgba(44,119,145,.16),transparent 30%),radial-gradient(ellipse at 94% 76%,rgba(91,112,174,.14),transparent 34%),linear-gradient(135deg,rgba(255,255,255,.32),transparent 55%)}
+.work{background:linear-gradient(135deg,rgba(226,237,241,.96),rgba(238,241,247,.96) 52%,rgba(222,235,237,.96))}
+.why{background:radial-gradient(circle at 16% 20%,rgba(60,151,177,.20),transparent 28%),radial-gradient(circle at 86% 76%,rgba(112,126,194,.20),transparent 30%),linear-gradient(135deg,#0b2232,#102f42 55%,#111f37)}
+.contact-card{background:linear-gradient(145deg,rgba(250,253,253,.97),rgba(232,241,244,.97))}
+@media(prefers-reduced-motion:no-preference){body:before{animation:techGlow 18s ease-in-out infinite alternate}@keyframes techGlow{from{opacity:.52}to{opacity:.82}}}
+
 </style>
 </head>
 <body>
