@@ -316,15 +316,35 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 <script>
 const intro=document.getElementById("introScreen"),introVideo=document.getElementById("introVideo");
 const introAudio=document.getElementById("introAudio");
-let introFinished=false,introAudioTimer=null,introAudioStarted=false,introAudioAttempting=false;
+let introFinished=false,introAudioTimer=null,introAudioFadeTimer=null,introAudioStarted=false,introAudioAttempting=false;
 function removeIntroAudioFallback(){
  document.removeEventListener("pointerdown",startIntroAudioOnFirstInteraction,true);
  document.removeEventListener("keydown",startIntroAudioOnFirstInteraction,true);
 }
 function stopIntroAudio(){
  if(introAudioTimer){clearTimeout(introAudioTimer);introAudioTimer=null;}
- if(introAudio){introAudio.pause();introAudio.currentTime=0;}
+ if(introAudioFadeTimer){clearInterval(introAudioFadeTimer);introAudioFadeTimer=null;}
+ if(introAudio){introAudio.pause();introAudio.currentTime=0;introAudio.volume=1;}
  introAudioStarted=false;
+}
+function fadeOutIntroAudio(duration=900){
+ if(introAudioTimer){clearTimeout(introAudioTimer);introAudioTimer=null;}
+ if(introAudioFadeTimer){clearInterval(introAudioFadeTimer);introAudioFadeTimer=null;}
+ if(!introAudio||introAudio.paused){stopIntroAudio();return;}
+ const startVolume=introAudio.volume;
+ const startedAt=Date.now();
+ introAudioFadeTimer=setInterval(()=>{
+  const progress=Math.min(1,(Date.now()-startedAt)/duration);
+  introAudio.volume=Math.max(0,startVolume*(1-progress));
+  if(progress>=1){
+   clearInterval(introAudioFadeTimer);
+   introAudioFadeTimer=null;
+   introAudio.pause();
+   introAudio.currentTime=0;
+   introAudio.volume=1;
+   introAudioStarted=false;
+  }
+ },40);
 }
 async function startIntroAudio(){
  if(introFinished||introAudioStarted||introAudioAttempting||!introAudio)return false;
@@ -373,7 +393,8 @@ function showCompanyLogo(){
  if(introFinished||!intro)return;
  introFinished=true;
  removeIntroAudioFallback();
- stopIntroAudio();
+ // Fade the intro soundtrack down in sync with the Vesora logo fade-in.
+ fadeOutIntroAudio(900);
  intro.classList.add("show-brand");
  setTimeout(()=>{
   intro.classList.add("is-leaving");
