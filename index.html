@@ -316,24 +316,37 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 <script>
 const intro=document.getElementById("introScreen"),introVideo=document.getElementById("introVideo");
 const introAudio=document.getElementById("introAudio");
-let introFinished=false,introAudioTimer=null,introAudioStarted=false;
+let introFinished=false,introAudioTimer=null,introAudioStarted=false,introAudioAttempting=false;
+function removeIntroAudioFallback(){
+ document.removeEventListener("pointerdown",startIntroAudioOnFirstInteraction,true);
+ document.removeEventListener("keydown",startIntroAudioOnFirstInteraction,true);
+}
 function stopIntroAudio(){
  if(introAudioTimer){clearTimeout(introAudioTimer);introAudioTimer=null;}
  if(introAudio){introAudio.pause();introAudio.currentTime=0;}
+ introAudioStarted=false;
 }
 async function startIntroAudio(){
- if(introFinished||introAudioStarted||!introAudio)return false;
+ if(introFinished||introAudioStarted||introAudioAttempting||!introAudio)return false;
+ introAudioAttempting=true;
  try{
   introAudio.currentTime=0;
   await introAudio.play();
+  // A play() promise can resolve after the visitor has skipped or the intro has ended.
+  if(introFinished||!intro.isConnected){
+   introAudio.pause();
+   introAudio.currentTime=0;
+   return false;
+  }
   introAudioStarted=true;
   introAudioTimer=setTimeout(stopIntroAudio,10000);
-  document.removeEventListener("pointerdown",startIntroAudioOnFirstInteraction,true);
-  document.removeEventListener("keydown",startIntroAudioOnFirstInteraction,true);
+  removeIntroAudioFallback();
   return true;
  }catch(error){
-  // Audible autoplay may be blocked; retry on the visitor's first interaction.
+  // Audible autoplay may be blocked; keep the fallback armed for a user gesture.
   return false;
+ }finally{
+  introAudioAttempting=false;
  }
 }
 function startIntroAudioOnFirstInteraction(event){
@@ -341,13 +354,14 @@ function startIntroAudioOnFirstInteraction(event){
  if(skipButton&&skipButton.contains(event.target))return;
  startIntroAudio();
 }
+// Attempt audible autoplay immediately; if blocked, retry on the first visitor gesture.
 document.addEventListener("pointerdown",startIntroAudioOnFirstInteraction,true);
 document.addEventListener("keydown",startIntroAudioOnFirstInteraction,true);
-// Try immediately; browsers that block audible autoplay will use the interaction fallback.
 startIntroAudio();
 function skipIntro(){
  if(introFinished)return;
  introFinished=true;
+ removeIntroAudioFallback();
  stopIntroAudio();
  if(introVideo)introVideo.pause();
  if(intro){intro.classList.add("is-leaving");setTimeout(()=>intro.remove(),350);}
@@ -357,8 +371,9 @@ const skipIntroButton=document.getElementById("skipIntro");
 skipIntroButton.addEventListener("click",skipIntro);
 function showCompanyLogo(){
  if(introFinished||!intro)return;
- stopIntroAudio();
  introFinished=true;
+ removeIntroAudioFallback();
+ stopIntroAudio();
  intro.classList.add("show-brand");
  setTimeout(()=>{
   intro.classList.add("is-leaving");
@@ -366,8 +381,6 @@ function showCompanyLogo(){
   setTimeout(()=>intro.remove(),1000);
  },2400);
 }
-
-
 
 
 document.body.classList.add("intro-lock");
