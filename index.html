@@ -23,10 +23,12 @@
 
 .intro-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block;filter:brightness(1.18) saturate(1.08) contrast(1.04);opacity:0;transition:opacity .85s ease;animation:introFadeIn .5s ease-out forwards}
 .intro-screen.show-brand .intro-video{opacity:0;pointer-events:none}
-.intro-brand{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#fff;color:#172a3a;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s ease}
+.intro-brand{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#fff;color:#172a3a;opacity:0;visibility:hidden;transition:opacity 1.15s cubic-bezier(.22,.61,.36,1),visibility 1.15s ease}
 .intro-screen.show-brand .intro-brand{opacity:1;visibility:visible}
-.intro-brand-image{display:block;width:min(88vw,1120px);max-width:100%;max-height:78vh;height:auto;object-fit:contain}
-@media(max-width:640px){.intro-brand-image{width:94vw;max-height:70vh}}
+.intro-brand-image{display:block;width:min(82vw,1040px);max-width:100%;max-height:74vh;height:auto;object-fit:contain;background:transparent;mix-blend-mode:multiply;filter:drop-shadow(0 12px 24px rgba(23,42,58,.07));transform:scale(.985);opacity:.96;transition:transform 1.2s cubic-bezier(.22,.61,.36,1),opacity 1.2s ease}
+.intro-screen.show-brand .intro-brand-image{transform:scale(1);opacity:1}
+.site-logo{mix-blend-mode:multiply;background:transparent;box-shadow:none!important}
+@media(max-width:640px){.intro-brand-image{width:92vw;max-height:68vh}.site-logo{background:transparent}}
 .intro-shade{position:absolute;inset:0;background:transparent;pointer-events:none}
 #musicToggle{position:fixed;left:22px;bottom:22px;z-index:90;width:48px;height:48px;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:#172a3a;color:#fff;font:700 22px Manrope,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.18);cursor:pointer}#musicToggle.is-playing{background:#d6a86b;color:#172a3a}@media(max-width:640px){#musicToggle{left:16px;bottom:16px;width:46px;height:46px}}
 @keyframes introFadeIn{to{opacity:1}}
